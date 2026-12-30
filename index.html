@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Counting the world&#x27;s working robots</title>
+<meta name="description" content="Global, United States and India · Robotics deployment briefing · 30 December 2026">
+<meta property="og:title" content="Counting the world&#x27;s working robots">
+<meta property="og:description" content="Global, United States and India · Robotics deployment briefing · 30 December 2026">
+<meta name="theme-color" content="#0c121c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4fa8'/%3E%3Cpath d='M14 46 L28 30 L38 38 L50 18' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='18' r='5' fill='%23f26b1d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f5f3ec; --paper-2:#ebe8de; --card:#ffffff;
+  --ink:#121614; --ink-2:#2c3431; --muted:#646d69; --faint:#8b938f;
+  --rule:#d9d5c9; --hair:#e7e4da; --zebra:#f9f7f2;
+  --green:#1f4fa8; --green-2:#4d86ec; --green-tint:#e4ebf8;
+  --orange:#f26b1d; --orange-ink:#b4490c; --orange-tint:#fdeee3;
+  --night:#0c121c; --night-2:#151d2b;
+  --display:"Barlow Condensed","Oswald","Arial Narrow",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --prose:760px; --wide:1100px; --toc-w:232px;
+  --stick:0px; --bar:3px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink-2);font:400 16.5px/1.65 var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(31,79,168,.35)}
+a:hover{text-decoration-color:currentColor}
+strong,b{color:var(--ink);font-weight:650}
+img{max-width:100%;height:auto}
+code{font:500 .88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper-2);padding:.1em .35em;border-radius:4px}
+pre{background:var(--paper-2);padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+
+/* progress + mobile bar */
+#progress{position:fixed;top:0;left:0;height:var(--bar);width:0;background:var(--orange);z-index:60;transition:width .08s linear}
+.topbar{display:none}
+
+/* hero */
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden;border-bottom:4px solid var(--green)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(1200px 500px at 85% 0%,rgba(77,134,236,.18),transparent 60%);pointer-events:none}
+.hero-pitch{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(760px,62vw);color:#fff;opacity:.07;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:64px 48px 52px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:22px}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.hero-title{font:800 clamp(44px,6.2vw,92px)/.93 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0;max-width:16ch;color:#fff}
+.hero-sub{font:500 18px/1.45 var(--sans);color:rgba(255,255,255,.74);margin:20px 0 0;max-width:62ch}
+.hero .stats{margin:40px 0 0;max-width:none}
+.hero .stat{background:#141c29;border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--green-2)}
+.hero .stat-v{color:#fff;font-size:clamp(40px,4.2vw,58px)}
+.hero .stat-l{color:rgba(255,255,255,.82)}
+.hero .stat-s{color:rgba(255,255,255,.5)}
+.hero .stat-s a,.hero .cite a{color:rgba(255,255,255,.7)}
+
+/* shell */
+.shell{max-width:1440px;margin:0 auto;padding:0 48px 96px;display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr);gap:48px;align-items:start}
+#content{min-width:0;padding-top:8px}
+
+/* toc */
+#toc{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:40px 4px 32px 0;scrollbar-width:thin}
+.toc-title{font:700 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:0 0 4px}
+.toc-h{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:20px 0 10px}
+.toc-l,.toc-sub{list-style:none;margin:0;padding:0}
+.toc-i>a{display:grid;grid-template-columns:26px 1fr;gap:4px;padding:6px 8px 6px 10px;border-left:2px solid var(--hair);color:var(--ink-2);text-decoration:none;font:500 13.5px/1.35 var(--sans)}
+.toc-n{font:600 14px/1.3 var(--display);color:var(--faint);letter-spacing:.02em}
+.toc-i>a:hover{color:var(--ink);background:rgba(0,0,0,.03)}
+.toc-i.active>a{border-left-color:var(--green);color:var(--ink);font-weight:650}
+.toc-i.active .toc-n{color:var(--green)}
+.toc-sub{display:none;padding:2px 0 6px}
+.toc-i.active .toc-sub{display:block}
+.toc-sub a{display:block;padding:4px 8px 4px 40px;border-left:2px solid var(--hair);color:var(--muted);text-decoration:none;font:400 12.5px/1.35 var(--sans)}
+.toc-sub a:hover{color:var(--ink)}
+.toc-sub a.active{color:var(--green);font-weight:600}
+.toc-backdrop{display:none}
+
+/* sections + prose */
+.intro{padding-top:48px}
+.intro>*,.sec>*{max-width:var(--prose)}
+.intro>.wide,.sec>.wide{max-width:var(--wide)}
+.lede{font:400 20px/1.6 var(--sans);color:var(--ink)}
+.sec{padding-top:76px;scroll-margin-top:calc(var(--stick) + 8px)}
+.sec h3{scroll-margin-top:calc(var(--stick) + 16px)}
+.sec-kicker{display:flex;align-items:center;gap:10px;max-width:var(--wide)!important;margin-bottom:12px}
+.k-num{font:700 17px/1 var(--display);color:var(--orange-ink);letter-spacing:.04em}
+.k-of{font:600 13px/1 var(--display);color:var(--faint);letter-spacing:.06em}
+.k-lbl{font:600 11px/1 var(--sans);color:var(--faint);letter-spacing:.16em;text-transform:uppercase}
+.k-rule{flex:1;height:1px;background:var(--rule)}
+h2{font:700 clamp(34px,3.6vw,48px)/1.02 var(--display);text-transform:uppercase;letter-spacing:.004em;color:var(--ink);margin:0 0 22px}
+h3{font:650 27px/1.15 var(--display);color:var(--ink);margin:44px 0 12px;letter-spacing:.005em}
+h3::before{content:"";display:block;width:28px;height:3px;background:var(--green);margin-bottom:12px}
+h4{font:650 17px/1.35 var(--sans);color:var(--ink);margin:28px 0 8px}
+p{margin:0 0 16px}
+ul,ol{padding-left:22px;margin:0 0 18px}
+li{margin:0 0 8px}
+li::marker{color:var(--green);font-weight:700}
+
+/* citations */
+sup.cite{font:600 .66em/0 var(--sans);vertical-align:super;margin-left:1px;white-space:nowrap}
+sup.cite a{color:var(--green);text-decoration:none}
+sup.cite a:hover{text-decoration:underline}
+
+/* callouts */
+blockquote{margin:28px 0;padding:20px 24px 20px 26px;border-left:6px solid var(--green);background:var(--green-tint);border-radius:0 10px 10px 0;color:var(--ink);font:500 18.5px/1.55 var(--sans)}
+blockquote p:last-child{margin-bottom:0}
+.callout-label{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+blockquote.callout-warn{border-left-color:var(--orange);background:var(--orange-tint)}
+blockquote.callout-warn .callout-label{color:var(--orange-ink)}
+blockquote.callout-strong{background:var(--night);color:#fff;border-left:8px solid var(--orange);font-size:21px;line-height:1.5;padding:26px 30px 26px 30px;box-shadow:0 10px 30px -18px rgba(13,20,17,.6)}
+blockquote.callout-strong strong{color:#fff}
+blockquote.callout-strong a{color:#9cc0ff}
+blockquote.callout-strong .cite a{color:#9cc0ff}
+blockquote.callout-strong .callout-label{display:inline-block;color:var(--night);background:var(--orange);padding:6px 9px 5px;border-radius:3px;margin-bottom:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--green);border-radius:4px 4px 10px 10px;padding:16px 18px 15px;break-inside:avoid}
+.stat-v{font:700 46px/1 var(--display);color:var(--ink);letter-spacing:.005em;white-space:nowrap}
+.sv-a,.sv-b{font-size:.6em;font-weight:600;margin:0 1px}
+.stat-l{font:500 14px/1.4 var(--sans);color:var(--ink-2);margin-top:9px}
+.stat-s{font:400 11px/1.35 var(--sans);color:var(--faint);margin-top:8px}
+.stat-s a{color:inherit}
+
+/* charts */
+.chart-card{background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:20px 22px 14px;margin:30px 0;break-inside:avoid}
+.chart-title{font:650 22px/1.2 var(--display);color:var(--ink);margin:0 0 14px;letter-spacing:.005em}
+.chart-box{position:relative;width:100%}
+.chart-box canvas{display:block}
+.chart-card.round .chart-box{max-width:700px;margin:0 auto}
+.chart-foot{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 12px/1.45 var(--sans);color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--hair)}
+.chart-foot .note{color:var(--faint)}
+.chart-foot a{color:inherit}
+.chart-data{margin-top:6px;font-size:12px}
+.chart-data summary{cursor:pointer;color:var(--muted);font-weight:500;list-style:none;display:inline-block;padding:2px 0}
+.chart-data summary::-webkit-details-marker{display:none}
+.chart-data summary::before{content:"+ ";color:var(--green);font-weight:700}
+.chart-data[open] summary::before{content:"\2212  "}
+.chart-data table{border-collapse:collapse;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums;min-width:50%}
+.chart-data th,.chart-data td{padding:4px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+.chart-data th:first-child,.chart-data td:first-child{text-align:left;white-space:normal}
+.chart-data thead th{color:var(--muted);font-weight:600}
+.chart-off .chart-box{display:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}
+.pair>.chart-card{margin:0;display:flex;flex-direction:column}
+.pair>.chart-card .chart-foot{margin-top:auto}
+.pair>.chart-card .chart-box{margin-bottom:12px}
+.cmp-error{background:var(--paper-2);border:1px dashed var(--rule);border-radius:10px;padding:14px 16px;margin:24px 0;color:var(--muted)}
+.cmp-error .err-h{font:600 12px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.cmp-error pre{margin:0;background:transparent;padding:0;white-space:pre-wrap;word-break:break-word;font-size:12px;color:var(--muted)}
+
+/* timeline */
+.timeline{list-style:none;margin:30px 0;padding:0;position:relative}
+.tl-item{display:grid;grid-template-columns:150px 34px minmax(0,1fr);margin:0;break-inside:avoid}
+.tl-period{font:700 21px/1.15 var(--display);color:var(--green);text-align:right;padding:2px 0 26px;letter-spacing:.01em}
+.tl-rail{position:relative}
+.tl-rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--rule)}
+.tl-item:first-child .tl-rail::before{top:10px}
+.tl-item:last-child .tl-rail::before{bottom:auto;height:10px}
+.tl-rail::after{content:"";position:absolute;left:50%;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--green)}
+.tl-item:last-child .tl-rail::after{border-color:var(--orange)}
+.tl-body{padding:0 0 26px 4px}
+.tl-head{font:650 17px/1.35 var(--sans);color:var(--ink)}
+.tl-detail{font:400 14.5px/1.55 var(--sans);color:var(--ink-2);margin-top:4px;max-width:68ch}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:30px 0}
+.card{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--rc,var(--ink));border-radius:4px 4px 12px 12px;padding:16px 18px 18px;break-inside:avoid;display:flex;flex-direction:column}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.chip{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:5px 8px 4px;border-radius:999px;background:var(--paper);color:var(--muted);border:1px solid var(--hair);white-space:nowrap}
+.chip.region{border-color:transparent}
+.card-t{font:650 22px/1.15 var(--display);color:var(--ink);margin:0 0 7px;letter-spacing:.005em}
+.card-d{font:400 14.5px/1.55 var(--sans);color:var(--ink-2);margin:0}
+
+/* tables */
+.tbl-wrap{margin:28px 0;background:var(--card);border:1px solid var(--hair);border-radius:10px;position:relative}
+.tbl-wrap.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-wrap.scrollx.long{max-height:74vh;overflow-y:auto}
+.tbl-hint{display:none;font:500 11.5px/1 var(--sans);color:var(--faint);margin:20px 0 -18px;letter-spacing:.02em}
+.tbl-hint.on{display:block}
+table{border-collapse:separate;border-spacing:0;width:100%;font:400 14px/1.45 var(--sans);color:var(--ink-2)}
+.tbl-wrap table{font-size:14px}
+.tbl-wrap.dense table{font-size:13px}
+.tbl-wrap.dense td{padding:8px 9px}
+.tbl-wrap.dense thead th{padding:10px 9px}
+.tbl-wrap thead th{position:sticky;top:var(--stick);z-index:2;background:var(--night);color:#fff;font:600 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:11px 12px;vertical-align:bottom}
+.tbl-wrap.scrollx thead th{top:0}
+.tbl-wrap thead th:first-child{border-top-left-radius:9px}
+.tbl-wrap thead th:last-child{border-top-right-radius:9px}
+.tbl-wrap td{padding:9px 12px;border-bottom:1px solid var(--hair);vertical-align:top;overflow-wrap:break-word}
+.tbl-wrap tbody tr{background:var(--card)}
+.tbl-wrap tbody tr:nth-child(even){background:var(--zebra)}
+.tbl-wrap tbody tr:hover{background:#eef2fa}
+.tbl-wrap tbody tr:last-child td{border-bottom:0}
+.tbl-wrap tbody tr:last-child td:first-child{border-bottom-left-radius:9px}
+.tbl-wrap tbody tr:last-child td:last-child{border-bottom-right-radius:9px}
+.tbl-wrap td:first-child{font-weight:650;color:var(--ink)}
+.tbl-wrap .nw{white-space:nowrap}
+.tbl-wrap .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap.scrollx td:first-child,.tbl-wrap.scrollx th:first-child{position:sticky;left:0;z-index:1;background:inherit}
+.tbl-wrap.scrollx th:first-child{z-index:3;background:var(--night)}
+.tbl-wrap.scrollx td:first-child{box-shadow:1px 0 0 var(--hair)}
+
+/* sources */
+.sec-sources h2{font-size:clamp(28px,2.6vw,34px)}
+.sources-list{list-style:none;padding:0;margin:8px 0 0;columns:300px 3;column-gap:36px;font:400 12.5px/1.5 var(--sans);color:var(--ink-2)}
+.sources-list li{position:relative;padding:5px 0 5px 32px;margin:0;break-inside:avoid;overflow-wrap:anywhere;border-radius:4px}
+.sources-list li p{display:inline;margin:0}
+.sources-list li:target{background:var(--orange-tint)}
+.src-n{position:absolute;left:0;top:5px;width:26px;text-align:right;font:700 13px/1.45 var(--display);color:var(--green)}
+.sources-list a{color:var(--ink-2);text-decoration-color:var(--rule)}
+
+footer.foot{max-width:1440px;margin:0 auto;padding:28px 48px 48px;border-top:1px solid var(--rule);font:400 12px/1.5 var(--sans);color:var(--faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer.foot a{color:var(--muted)}
+.noscript,.boot-error{max-width:760px;margin:40px auto;padding:0 24px}
+.boot-error pre{white-space:pre-wrap}
+
+/* responsive */
+@media (max-width:1180px){
+  :root{--stick:52px}
+  html{scroll-padding-top:60px}
+  .topbar{display:flex;position:fixed;top:0;left:0;right:0;height:52px;z-index:50;align-items:center;gap:12px;padding:0 14px 0 18px;background:rgba(13,20,17,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar-sec{flex:1;min-width:0;font:600 15px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.88)}
+  .toc-btn{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:8px 14px 8px 12px;font:600 13px/1 var(--sans);cursor:pointer}
+  .toc-btn svg{width:16px;height:16px}
+  .hero{padding-top:52px}
+  .shell{display:block;padding:0 32px 72px}
+  #toc{position:fixed;top:0;left:0;bottom:0;width:min(330px,86vw);max-height:none;z-index:70;background:var(--paper);padding:22px 18px 40px;transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .toc-open #toc{transform:none;visibility:visible;box-shadow:8px 0 30px rgba(0,0,0,.18);transition:transform .22s ease}
+  .toc-backdrop{display:block;position:fixed;inset:0;background:rgba(13,20,17,.45);z-index:65;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toc-open .toc-backdrop{opacity:1;pointer-events:auto}
+  .toc-sub{display:block}
+  footer.foot{padding:24px 32px 40px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero-inner{padding:40px 22px 34px}
+  .hero-title{font-size:clamp(40px,12vw,60px)}
+  .hero-sub{font-size:16px}
+  .hero-pitch{width:120vw;right:-40vw;opacity:.06}
+  .shell{padding:0 20px 56px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  .stat{padding:13px 14px 12px}
+  .stat-v{font-size:38px}
+  .hero .stat-v{font-size:40px}
+  .stat-l{font-size:13px}
+  .sec{padding-top:56px}
+  h3{font-size:24px}
+  .lede{font-size:18px}
+  blockquote{font-size:17px;padding:16px 18px 16px 20px}
+  blockquote.callout-strong{font-size:18px;padding:20px 20px 20px 22px}
+  .chart-card{padding:16px 14px 12px;border-radius:10px;margin-left:-6px;margin-right:-6px}
+  .chart-title{font-size:20px}
+  .pair{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:26px minmax(0,1fr)}
+  .tl-period{grid-column:2;grid-row:1;text-align:left;padding:0 0 2px 4px;font-size:19px}
+  .tl-rail{grid-column:1;grid-row:1/span 2}
+  .tl-body{grid-column:2;grid-row:2;padding-bottom:22px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .tbl-wrap{margin-left:-6px;margin-right:-6px}
+  .tbl-wrap.dense table,.tbl-wrap table{font-size:13px}
+  .sources-list{columns:1}
+  footer.foot{padding:22px 20px 36px}
+}
+
+/* print */
+@media print{
+  @page{size:A4;margin:14mm 12mm 14mm}
+  :root{--stick:0px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.5pt;line-height:1.5}
+  #progress,.topbar,#toc,.toc-backdrop,.chart-data,.tbl-hint,footer.foot{display:none!important}
+  .shell{display:block;padding:0;max-width:none}
+  .hero{border-bottom-width:3px}
+  .hero-inner{padding:30px 28px 26px}
+  .hero-title{font-size:46pt}
+  .hero-pitch{opacity:.06}
+  .intro{padding-top:18px}
+  .sec{padding-top:26px}
+  .intro>*,.sec>*{max-width:none!important}
+  h2{font-size:26pt;break-after:avoid}
+  h3{font-size:16pt;break-after:avoid}
+  h3::before,.sec-kicker{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .chart-card,.stat,.card,blockquote,.tl-item,.cmp-error,.tbl-wrap tr{break-inside:avoid}
+  .chart-card{border-color:#ddd;padding:12px 14px 10px}
+  .chart-box{width:100%!important;height:auto!important;max-width:100%!important}
+  .chart-box canvas{width:100%!important;height:auto!important}
+  blockquote.callout-strong{box-shadow:none}
+  .stats>.stat:last-child:nth-child(odd){grid-column:auto}
+  .pair{grid-template-columns:1fr 1fr}
+  .tbl-wrap,.tbl-wrap.scrollx,.tbl-wrap.scrollx.long{overflow:visible!important;max-height:none!important}
+  .tbl-wrap table{min-width:0!important;font-size:8pt!important}
+  .tbl-wrap th{width:auto!important;min-width:0!important}
+  .tbl-wrap .nw{white-space:normal}
+  .tbl-wrap thead{display:table-header-group}
+  .tbl-wrap thead th,.tbl-wrap td:first-child,.tbl-wrap th:first-child{position:static!important;box-shadow:none!important}
+  .tbl-wrap td,.tbl-wrap th{padding:5px 6px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .hero .stat-v{font-size:30pt}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .sources-list{columns:2;font-size:8pt}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="topbar">
+  <div class="topbar-sec" id="topbar-sec">Counting the world&#x27;s working robots</div>
+  <button class="toc-btn" id="toc-btn" type="button" aria-controls="toc" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Contents
+  </button>
+</div>
+<div class="toc-backdrop" id="toc-backdrop"></div>
+
+<header class="hero" id="top">
+  <svg class="hero-pitch" viewBox="0 0 640 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M150 400h180M175 400l18-50h94l18 50"/><circle cx="240" cy="318" r="34"/><circle cx="240" cy="318" r="10"/><path d="M212 298L300 128M268 337L352 158"/><circle cx="328" cy="138" r="30"/><circle cx="328" cy="138" r="9"/><path d="M334 108L500 134M326 168L494 176"/><circle cx="500" cy="155" r="21"/><circle cx="500" cy="155" r="6"/><path d="M488 173v44M512 173v44M474 217h52M480 217v34l12 18M520 217v34l-12 18"/><rect x="470" y="296" width="60" height="50"/><path d="M400 346h220"/></g></svg>
+  <div class="hero-inner">
+    <div class="hero-meta" id="hero-meta"></div>
+    <h1 class="hero-title" id="hero-title">Counting the world&#x27;s working robots</h1>
+    <p class="hero-sub" id="hero-sub" hidden></p>
+    <div id="hero-stats"></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav id="toc" aria-label="Contents">
+    <div class="toc-title" id="toc-title"></div>
+    <div class="toc-h">Contents</div>
+    <ol class="toc-l" id="toc-list"></ol>
+  </nav>
+  <main id="content"><noscript><div class="noscript">This report needs JavaScript to render.</div></noscript></main>
+</div>
+<footer class="foot"><span id="foot-title"></span><a href="#top">Back to top &uarr;</a></footer>
+
+<script type="text/markdown" id="src"># Counting the world's working robots
+
+Global, United States and India · Robotics deployment briefing · 30 December 2026
+
+```stats
+5.08m | Industrial robots estimated in operation worldwide, end-2025 (A) | IFR [1]
+603,307 | Industrial robots installed in 2025, a record (A) | IFR [1]
+393,700 | Industrial robots in operation in the US, end-2024 (A) | IFR [2]
+52,570 | Industrial robots in operation in India, end-2024 (A) | IFR [3]
+~6,900 | Full-size humanoids sold worldwide in 2025; sold, not proven working (A) | IFR [4]
+```
+
+About **5.08 million industrial robots** work in the world's factories, on the best available estimate. Service robots, robotaxis and drones are counted in other ways, so no honest grand total exists.
+
+> **Bottom line:** The proven robot economy is arms in factories, mobile robots in warehouses, surgical systems and a growing number of robotaxis. China takes 59% of new factory robots, the US is a distant second and India is sixth, while humanoids are selling fast without a verified count of how many do productive work.
+
+## How to read the numbers
+
+```cards
+Grade A | Global | Statistical body, regulator, official registry, securities filing or peer-reviewed paper. Fleet counts in filings are usually not audited.
+Grade B | Global | Stated by a company, trade association or research preprint. Not independently checked.
+Grade C | Global | Analyst or media figure. Used only where nothing better exists, and labelled "estimate".
+```
+
+| Word used here | What it means | What it does not prove |
+|---|---|---|
+| In operation / installed base | Believed to be in place at a customer | That every unit runs daily |
+| Installed | Put in during one year | Total fleet size |
+| Sold / shipped | Left the maker | That it is in use |
+| Registered / authorised | On an official list | That it is active |
+| Ordered / target | A plan | That anything was delivered |
+
+**Why there is no grand total.** These categories overlap and mix live fleets with lifetime sales, so adding them would create a false number.
+
+The International Federation of Robotics (IFR) is an industry federation. Its "stock" is a model that assumes each robot works for 12 years, not a census [5].
+
+## Global count: 5.08 million factory robots
+
+```chart
+{"type":"line","title":"Industrial robots in operation worldwide, year-end","unit":"thousand","labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"Operational stock","data":[1632,1838,2125,2441,2737,3027,3479,3904,4282,4664,5079]}],"source":"IFR, grade A [6][7]","note":"Modelled stock. Excludes service robots and warehouse mobile robots."}
+```
+
+The installed base has roughly tripled in ten years. IFR forecasts it will pass 6 million in 2028 [1].
+
+```chart
+{"type":"bar","title":"Industrial robots installed each year, worldwide","unit":"thousand","labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"Installed in year","data":[254,304,400,423,387,390,526,553,541,542,603]}],"source":"IFR, grade A [6]","note":"IFR forecasts 655,000 for 2026. That is a forecast, not a count."}
+```
+
+### Who has them
+
+```chart
+{"type":"hbar","title":"Industrial robots in operation by country, end-2024","unit":"thousand","labels":["China","Japan","United States","South Korea","Germany","Italy","Taiwan","France","Mexico","India"],"series":[{"name":"Operational stock","data":[2027.2,450.5,393.7,391.9,278.9,101.2,91.9,60.5,59.3,52.6]}],"source":"IFR, grade A [8]","note":"End-2024 is the latest public country ranking. End-2025 country figures are only in IFR's paid report."}
+```
+
+```chart
+{"type":"doughnut","title":"Where the 603,000 robots installed in 2025 went","unit":"thousand","labels":["China","United States","Japan","South Korea","Germany","All others"],"series":[{"name":"Installed 2025","data":[354.2,38.4,36.2,30.2,24.8,119.5]}],"source":"IFR, grade A [6]","note":"India (10,487) sits inside All others. That slice is calculated as the remainder."}
+```
+
+> **Takeaway:** China leads on volume, not intensity. It ranks first for stock and installations but 19th for robots per worker [9].
+
+```chart
+{"type":"hbar","title":"Robots per 10,000 manufacturing employees, 2025","unit":"","labels":["South Korea","Singapore","Germany","Japan","United States","China","World average"],"series":[{"name":"Robot density","data":[1066,873,469,452,323,193,152]}],"source":"IFR, grade A [9]","note":"Selected countries. IFR publishes no public figure for India. Do not compare with earlier editions, because employment data were revised."}
+```
+
+### What industries buy them
+
+```chart
+{"type":"bar","title":"Industrial robots installed by customer industry","unit":"thousand","labels":["Electronics","Automotive","Metal and machinery","Plastic and chemical","Food","All others","Not specified"],"series":[{"name":"2023","data":[126,135,77,22,15,75,91]},{"name":"2024","data":[129,126,89,27,21,78,73]},{"name":"2025","data":[142,138,109,26,18,80,90]}],"source":"IFR, grade A [6]","note":"About 15% of 2025 units have no industry recorded, so named industries are understated."}
+```
+
+Handling, meaning picking, placing and moving parts, made up about 52% of 2023 installations; welding was 17% (A, shares calculated) [7]. Later application splits are not public.
+
+> **Watch the source:** China's statistics office reports 773,074 industrial robots *produced* in 2025 (A) [10]. That is factory output including exports, not the 354,226 installed in China [1].
+
+## Robot types: what each is and how many
+
+| Type | What it is | Best number | What is counted | Date | Grade |
+|---|---|---|---|---|---|
+| Industrial robots, all | Programmable factory arms and gantries | 5,079,078 [1] | In operation (modelled) | End-2025 | A |
+| Collaborative robots (cobots) | Arms built to work near people | 66,240 [6] | Installed in year; included in row above | 2025 | A |
+| Humanoids | Two arms and a human-like body | Almost 6,900 [4] | Full-size units sold | 2025 | A |
+| Wheeled mobile manipulators | Arm or arms on a wheeled base | No global count | n/a | n/a | n/a |
+| YAM-class arms | Low-cost arms for robot learning | No count published | n/a | n/a | n/a |
+| Quadrupeds | Four-legged robots | 23,037 [11] | Sold by Unitree, one maker | 2025 | A |
+| Warehouse and logistics robots | Autonomous mobile robots (AMRs) and similar | 117,488 [6] | Sold, survey minimum | 2025 | A |
+| Hospitality robots | Serving and guiding | 55,941 [6] | Sold, survey minimum | 2025 | A |
+| Cleaning robots, professional | Floor scrubbers and similar | 44,644 [6] | Sold, survey minimum | 2025 | A |
+| Farm robots | Milking, field work | 17,141 [6] | Sold, survey minimum | 2025 | A |
+| Inspection robots | Plants, pipes, tanks | 6,467 [6] | Sold, survey minimum | 2025 | A |
+| Surgical robots | Surgeon-controlled systems | 12,094 [12] | da Vinci installed base, one maker | 30 Sep 2026 | A |
+| Robotaxis | Driverless passenger cars | 4,488 [13] | Waymo driverless-capable vehicles | Nov 2026 | A |
+| Pavement delivery robots | Small wheeled couriers | 917 [14] | Serve, active on an average day | Q3 2026 | A |
+| Drones | Uncrewed aircraft | 3.287m [15] | Registered in China | End-2025 | A |
+| Ground robots, defence | Supply and evacuation vehicles | Over 22,000 [16] | Contracted by Ukraine, not delivered | For 2026 | A |
+| Consumer robots | Mostly vacuums | Almost 34.2m [4] | Sold, survey minimum | 2025 | A |
+
+> **Important gap:** The global split of industrial robots by mechanical type (articulated, SCARA, cartesian, delta) is **not publicly available**. The only figure found is an estimate from ABI Research that articulated arms were 70% of 2024 shipments, on a smaller base than IFR's (C) [17].
+
+### Industrial arms and cobots
+
+```chart
+{"type":"bar","title":"Cobots installed each year, worldwide","unit":"","labels":["2017","2018","2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"Cobots installed","data":[11107,18518,20810,26045,41729,57966,57148,62136,66240]}],"source":"IFR, grade A [6]","note":"Cobots are a subset of industrial robots, not an addition."}
+```
+
+Cobots were 11.0% of 2025 installations, down from 11.5% in 2024 (A) [6]. Articulated arms bend at three or more joints; SCARA arms move fast in a flat plane; cartesian robots slide on straight rails; delta robots hang overhead and pick quickly.
+
+### Humanoids
+
+```stats
+5,215 | Unitree humanoids sold in 2025, all sizes (A) | Prospectus draft [11]
+1,079 | UBTech full-size humanoids sold in 2025 (A) | Cited in Unitree filing [11]
+577 | Leju full-size humanoids sold in 2025 (A) | Prospectus via press [18]
+921 | UBTech full-size sold in H1 2026, out of 16,123 "humanoids" of all sizes (B) | Interim results via press [19]
+```
+
+Definitions drive the headlines: IFR counts only robots above 140 cm, while UBTech's half-year figure is 17 times larger once small models are included. For 2026 there is only an estimate: more than 38,000 shipped worldwide in the first nine months, all sizes (C) [20].
+
+> **Not verified by anyone:** How many humanoids do productive factory or warehouse work. IFR says they are still "on the verge" of moving from laboratories to pilots [6].
+
+Research, education, performance and state data-collection centres took 69% of first-half 2026 shipments, on an IDC estimate (C) [21]. Agility's October 2026 investor deck shows two active deployments, of 3 and 8 robots (B) [22].
+
+### Wheeled mobile manipulators
+
+```cards
+What they are | Global | One or two arms on a wheeled base. They trade stairs for stability, longer running time and simpler safety.
+What is verified | US | DHL had 7 Boston Dynamics Stretch unloading robots live in May 2025 (B) [23]. A further 1,000 are covered by a memorandum, not delivered.
+What is missing | Global | No global count exists. Analysts often fold wheeled robots into "humanoid" totals without showing the split.
+```
+
+### YAM-class low-cost arms
+
+```stats
+$2,999 | Price of one YAM six-axis arm from I2RT Robotics (B) | I2RT [24]
+Under $6,000 | Cost of a two-arm YAM research rig at Ai2 (B) | Preprint [25]
+720+ hours | Robot demonstrations Ai2 recorded on such rigs in two months (B) | Preprint [25]
+```
+
+These arms are used to teach robots by remote control and to train AI models, not for production lines. **I2RT publishes no shipment number**, and no unit count was found for similar arms from ARX, AgileX or Trossen.
+
+### Quadrupeds
+
+```chart
+{"type":"bar","title":"Unitree robots sold per year: four-legged vs humanoid","unit":"","labels":["2023","2024","2025"],"series":[{"name":"Quadrupeds","data":[3121,7136,23037]},{"name":"Humanoids","data":[5,412,5215]}],"source":"Unitree prospectus draft, grade A [11]","note":"One company, units sold. The 2023 humanoid figure is 5 units, too small to see."}
+```
+
+Robot dogs outsell humanoids by more than four to one at the maker with the best data. Boston Dynamics says over 1,500 Spot robots are with customers (B) [26].
+
+### Warehouse and service robots
+
+```chart
+{"type":"hbar","title":"Professional service robots sold in 2025, by use","unit":"","labels":["Transport and logistics","Hospitality","Professional cleaning","Agriculture","Inspection and maintenance","Others"],"series":[{"name":"Units sold","data":[117488,55941,44644,17141,6467,7887]}],"source":"IFR, grade A [6]","note":"Minimum sales from a sample of 238 suppliers. IFR publishes no installed base for service robots."}
+```
+
+| Company | Number | What is counted | Date | Grade |
+|---|---|---|---|---|
+| Amazon | 1 million | Deployed worldwide; no country or type split | Jun 2025 | B [27] |
+| AutoStore | ~96,500 | Installed base plus order backlog | Q3 2026 | B [28] |
+| Geek+ | 81,000+ | Shipped, lifetime | Jun 2026 | A [29] |
+| Locus Robotics | 22,000+ | Deployed | Dec 2026 | B [30] |
+| Pudu (service, cleaning) | 130,000+ | Shipped, lifetime | Aug 2026 | B [31] |
+| Brain Corp (cleaning) | 50,000+ | Deployed | H1 2026 | B [32] |
+| Starship (delivery) | 3,000+ | Fleet, 8 countries | Apr 2026 | B [33] |
+
+### Surgical robots
+
+```chart
+{"type":"doughnut","title":"da Vinci surgical systems installed, 30 September 2026","unit":"systems","labels":["United States","Rest of world"],"series":[{"name":"Installed base","data":[6807,5287]}],"source":"Intuitive 10-Q, grade A [12]","note":"Worldwide total 12,094. Rest of world is calculated."}
+```
+
+Stryker reports more than 3,000 Mako orthopaedic systems worldwide (B) [34].
+
+### Robotaxis and driverless trucks
+
+| Operator | Number | What is counted | Date | Grade |
+|---|---|---|---|---|
+| Waymo (US) | 4,488 | Driverless-capable vehicles in a safety recall filing | Nov 2026 | A [13] |
+| Pony.ai (China) | 2,768 | Robotaxi fleet | 30 Sep 2026 | A [35] |
+| WeRide (China) | 2,300+ | Robotaxi fleet | 31 Oct 2026 | A [36] |
+| Aurora trucks (US) | 20+ | Driverless trucks built, entering the fleet | Oct 2026 | B [37] |
+
+Waymo's own December post claims over 7,000 vehicles (B); that jump is not independently verified [38].
+
+### Drones
+
+| Country | Number | What is counted | Date | Grade |
+|---|---|---|---|---|
+| China | 3.287 million | All registered civil drones | End-2025 | A [15] |
+| United States | 424,516 | Registered small commercial drones only | End-2025 | A [39] |
+| India | 38,575 | All drones with an official ID number | 9 Feb 2026 | A [40] |
+
+The scopes differ, so these rows are not a like-for-like ranking. IFR does not count drones as robots.
+
+### Consumer robots
+
+```stats
+34.2m | Consumer robots sold in 2025, mostly for household chores (A) | IFR, survey minimum [4]
+50m+ | iRobot home robots sold over its lifetime, as of its 2024 annual report (A) | 10-K [41]
+```
+
+Consumer robots are the largest group by units and the least measured. No verified figure shows how many are still in use.
+
+## United States: second-largest market
+
+```stats
+393,700 | Industrial robots in operation, end-2024 (A) | IFR [2]
+38,428 | Industrial robots installed in 2025, up 12% (A) | IFR [1]
+323 | Robots per 10,000 factory workers, 8th worldwide (A) | IFR [9]
+6,807 | da Vinci surgical systems, 30 Sep 2026 (A) | Intuitive 10-Q [12]
+4,488 | Waymo driverless-capable vehicles (A) | Safety regulator filing [13]
+```
+
+```chart
+{"type":"bar","title":"US industrial robots installed, by customer industry","unit":"","labels":["Automotive","Metal and machinery","Electronics","Food and beverage"],"series":[{"name":"2024","data":[13600,3500,2800,2200]},{"name":"2025","data":[13500,3000,3000,2900]}],"source":"IFR, grade A [2][42][43]","note":"Electronics 2025 is a preliminary June 2026 figure. About 16,000 units in 2025 went to other or unspecified uses."}
+```
+
+```chart
+{"type":"bar","title":"North American robot orders, growth on a year earlier","unit":"%","labels":["Q1 2026","Q2 2026","Q3 2026"],"series":[{"name":"Units ordered","data":[-0.1,4.3,24.8]}],"source":"Association for Advancing Automation (A3), grade B [44][45][46]","note":"North America, not US only. Orders, not installations."}
+```
+
+> **Takeaway:** Demand is spreading beyond carmakers. Food installations rose 30% in 2025 while automotive slipped 1% [42].
+
+```chart
+{"type":"hbar","title":"Share of US factories that had any robots, 2022","unit":"%","labels":["All factories","0 to 5 employees","1,000 or more employees"],"series":[{"name":"Share with robots","data":[6.4,1.6,40.9]}],"source":"US Census Bureau, experimental data, grade A [47]"}
+```
+
+Factories with robots employed 25.7% of manufacturing workers, so robots cluster in big plants [47].
+
+```chart
+{"type":"hbar","title":"Automated vehicles authorised in Texas, 1 December 2026","unit":"","labels":["Tesla (authorised)","Waymo","Avride","Aurora","Zoox","12 other companies"],"series":[{"name":"Authorised, not necessarily in service","data":[1841,1458,344,91,85,327]}],"source":"Texas Department of Motor Vehicles, grade A [48]","note":"Authorised does not mean carrying passengers. Total 4,146. Waymo's Texas vehicles overlap with its national fleet."}
+```
+
+### Policy that matters
+
+```cards
+Foreign mobile robots blocked | US | Since July 2026, new models of foreign-made mobile robots, humanoids and quadrupeds cannot get US radio approval. Fixed industrial arms are exempt (A) [49][50].
+Tariffs held back, not ruled out | US | An October 2026 proclamation found robot imports a security threat, ordered talks and imposed no tariff yet (A) [51].
+Tax support | US | Full first-year depreciation is now permanent for qualifying equipment (A) [52].
+```
+
+## India: sixth-largest market, small base
+
+```stats
+52,570 | Industrial robots in operation, end-2024, 10th worldwide (A) | IFR [3]
+10,487 | Industrial robots installed in 2025, up 15%, 6th worldwide (A) | IFR [6]
+~500 | Surgical robots from the two leading makers, Sep 2026: 275 da Vinci and 225 SSi Mantra (B) | SS Innovations [53]
+38,575 | Registered drones, 9 Feb 2026 (A) | Government of India [40]
+300 | Bandicoot sewer-cleaning robots (B) | Company figure in government paper [54]
+```
+
+```chart
+{"type":"bar","title":"Industrial robots installed in India each year","unit":"","labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"Installed in year","data":[2065,2627,3424,4771,4299,3216,5142,5353,8510,9123,10487]}],"source":"IFR, grade A [6]"}
+```
+
+```chart
+{"type":"bar","title":"India's robot installations by customer industry","unit":"","labels":["Automotive","Electronics","Plastic and chemical","Metal and machinery","All others","Not specified"],"series":[{"name":"2023","data":[3537,428,448,320,599,3178]},{"name":"2024","data":[4073,393,595,416,464,3182]},{"name":"2025","data":[3633,1066,578,533,778,3899]}],"source":"IFR, grade A [6]","note":"The largest 2025 bucket, 37%, has no industry recorded."}
+```
+
+> **Takeaway:** Electronics nearly tripled, from 393 to 1,066 robots, while automotive fell 11% (A) [6]. IFR warned in 2025 that installations might contract in 2026 as production incentives end [3].
+
+### The fleets official robot counts miss
+
+| Fleet | Number | What is counted | Date | Grade |
+|---|---|---|---|---|
+| Solar-panel cleaning robots | 50,000+ | Supplied, claimed by one Chinese vendor, Leapting | Nov 2026 | B [55] |
+| da Vinci surgical | 275 | Installed, as cited by a rival maker | Sep 2026 | B [53] |
+| SSi Mantra surgical | 225 | Installed in India (154 at end-2025, grade A) | 30 Sep 2026 | B [53][56] |
+| Women's self-help group drones | 1,094 | Distributed | 2023-24 | A [57] |
+| Warehouse robots, humanoids, robotaxis | No verified count | n/a | n/a | n/a |
+
+If the solar claim holds, one niche nearly matches India's whole industrial base. It is an unaudited sales claim, and a trade ranking gave this vendor only 9.8% of Indian supply in 2024 (C).
+
+### Imports, wages and rules
+
+```chart
+{"type":"stacked","title":"India's industrial robot imports by origin","unit":"$m","labels":["2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"China","data":[31.2,15.7,20.2,15.3,37.7,45.3,83.6]},{"name":"Japan","data":[52.0,17.4,30.7,28.9,55.4,45.4,72.0]},{"name":"South Korea","data":[60.9,14.6,7.8,10.3,9.5,33.3,35.4]},{"name":"All others","data":[47.0,32.0,34.3,32.3,48.7,48.1,52.8]}],"source":"UN Comtrade, customs code 847950, grade A [58]","note":"Some robots are filed under other codes, so this understates imports. All others is calculated."}
+```
+
+```cards
+Low wages slow payback | India | The average factory worker earns ₹2.28 lakh (₹228,000) a year in wages (A) [59]. A cobot was quoted at ₹15–25 lakh by an older vendor claim (B) [60].
+No adopted national strategy | India | The robotics strategy was still a draft in August 2026 (A) [54]. Industry was still asking for a robotics production incentive in February 2026 (A) [61].
+Safety order withdrawn | India | The machinery certification order was withdrawn in January 2026 (A) [62], which lowers import paperwork.
+Data rules arrive in May 2027 | India | Core duties of the Digital Personal Data Protection (DPDP) Rules start in mid-May 2027 (A) [63].
+```
+
+## US, India and China side by side
+
+| Measure | United States | India | China | Grade |
+|---|---|---|---|---|
+| Industrial robots in operation, end-2024 | 393,700 | 52,570 | 2,027,190 | A [2][3][64] |
+| Installed in 2025 | 38,428 | 10,487 | 354,226 | A [1][6] |
+| Growth in installations, 2025 | +12% | +15% | +20% | A [6] |
+| Robots per 10,000 factory workers, 2025 | 323 | No IFR figure; government paper says roughly 5 to 7 | 193 | A [9][54] |
+| Automotive installations, 2025 | 13,500 | 3,633 | 78,905 | A [42][6] |
+| Electronics installations, 2025 | ~3,000 (preliminary) | 1,066 | 96,363 | A [43][6] |
+| Working-age population, 2025 | 220.5m | 1,001.7m | 980.1m | A [65] |
+| Change in working-age population since 2015 | +6.5m | +130.3m | −8.3m | A, calculated [65] |
+
+> **Takeaway:** In 2025 China installed about 9 robots for every one in the US and 34 for every one in India. China's workforce is shrinking; India's is not, so India's case rests more on quality and safety than on labour shortage (judgement).
+
+## Trends, tailwinds, headwinds, opportunities and threats
+
+Facts below are cited. The choice of what counts as an opportunity or threat is this report's judgement.
+
+### Trends
+
+```cards
+Asia is the centre of gravity | Global | Asia took 76% of 2025 installations. Europe fell 14% and the Americas rose 14% (A) [1].
+Foreign brands are holding on in China | Global | Chinese makers' home share slipped from 57% to 55% in 2025, although their units grew (A) [6].
+Robotaxis moved past pilots | US | Alphabet reported more than 500,000 fully autonomous Waymo rides a week in early 2026 (B) [66].
+China is now India's top robot supplier | India | China supplied 34% of robot imports by value in 2025, up from 16% in 2019 (A) [58].
+```
+
+### Tailwinds
+
+```cards
+Ageing workforces | Global | Japan's working-age population fell from 76.6 million to 72.5 million in ten years (A) [65].
+Renting instead of buying | Global | Robots offered as a service passed 24,500 units in 2024, up 31%, in IFR's sample (A) [67].
+Hard-to-fill jobs | US | Manufacturing openings reached 543,000 in October 2026, against 426,000 a year earlier (A) [68].
+Electronics build-out | India | Government had approved 75 component projects worth ₹61,671 crore (about ₹617 billion) by March 2026 (A) [69].
+Rising pay | India | Factory wages per worker rose 5.3% in 2024-25 (A) [59].
+```
+
+### Headwinds
+
+```cards
+Reliability outside the lab | Global | AI-driven robots still fail often in unfamiliar settings. See the next section.
+No legged-robot safety standard | Global | ISO 25785-1, covering robots that must balance, was still a committee draft in 2026 (A) [70].
+Carmaker orders | US | North American carmaker orders fell 17% in the first nine months of 2026 (B) [46].
+Import dependence | US | A presidential finding says the US imports most types of robots and parts (A) [51].
+Imported hardware | India | A government paper says an Indian robot's body is "largely imported" (A) [54].
+```
+
+### Opportunities
+
+```cards
+Dull jobs before humanoids | Global | Handling is already the biggest use of factory robots [7]. Logistics, picking and inspection have clearer returns than general-purpose humanoids (judgement).
+Small and mid-size factories | US | 93.6% of US plants had no robots in 2022 (A) [47]. Simple, rented, pre-integrated cells fit this gap.
+Home-made mobile robots | US | The block on new foreign models shields domestic makers of mobile robots [49].
+Electronics assembly lines | India | The fastest-growing robot customer in 2025 needs integration, fixtures and service, not just arms [6].
+Dirty, remote and dangerous work | India | Solar and sewer cleaning scaled where people should not or cannot easily work [55][54].
+Lower-cost surgery | India | A home-grown system reached 225 Indian installations (B) [53]. Its maker has reported doubt about its ability to keep operating [71].
+```
+
+### Threats
+
+```cards
+A split supply chain | Global | The US blocked new foreign mobile robots in July. China began licensing exports of some legged robots, joints and software on 29 December (A) [49][72].
+State-led humanoid demand | Global | Chinese public bodies bought at least $230 million of humanoids and related items in H1 2026, a Reuters-based estimate (C) [73].
+Hacking | Global | Researchers showed a Bluetooth flaw that could give full control of several Unitree models. The maker said most fixes were done [74].
+Tariffs on imported robots | US | The proclamation keeps tariffs and quotas available [51].
+Magnet supply | US, India | China supplied 71% of US rare-earth imports in 2021–24 and 85–90% of India's permanent magnet imports by quantity (A) [75][76].
+Limits on moving data abroad | India | The DPDP Rules let government attach conditions to personal data leaving India (A) [63].
+```
+
+## AI meets robotics: narrow works, general does not yet
+
+### What runs in production and what is still a demo
+
+| Use | Status | Evidence | Grade |
+|---|---|---|---|
+| Warehouse fleet coordination | Production | Amazon launched an AI traffic model across its 1 million robots | B [27] |
+| AI picking | Production | Sereact claims 2 billion+ picks and 300+ live systems | B [77] |
+| Driverless rides | Production | Waymo, 500,000+ rides a week in early 2026 | B [66] |
+| General manipulation models | Early paid use | Skild claims $100 million in annualised revenue and 60+ customers | B [78] |
+| Humanoids in factories | Pilot | Figure's 11-month BMW run ended after 1,250+ hours; robot count not given | B [79] |
+| Humanoids at home | Test | Figure reports 56% full-task success in 30 unseen homes | B [80] |
+
+### The generalisation gap
+
+Robot "foundation models" are large AI models meant to handle many tasks and robots. They do well on practised tasks and much worse on new ones or fine finger work.
+
+```chart
+{"type":"hbar","title":"Gemini Robotics 2: success rate on finger tasks","unit":"%","labels":["Unscrew a light bulb","Tie a bin bag","Seal a zip bag","Screw in a light bulb","Sweep with a dustpan"],"series":[{"name":"Success rate","data":[92,44,40,36,32]}],"source":"Google DeepMind self-reported, via The Batch, grade B [81]","note":"Developer-run tests, not customer sites."}
+```
+
+| Developer | Practised or in-house | New or real-world setting | Grade |
+|---|---|---|---|
+| Generalist AI | 99% average on selected tasks (GEN-1) | 59% after one demonstration, on different short tasks (GEN-1.5) | B [82][83] |
+| Dyna Robotics | Near 100% in-house | 87% at customer sites with no site data | B [84] |
+| RoboChallenge public benchmark | n/a | Best general model listed in one paper: 33.6% on 11 tasks | B [85] |
+
+> **Takeaway:** A robot that succeeds 56% of the time still fails nearly half its jobs. Production needs a much higher rate or a person ready to step in.
+
+### Data is the new bottleneck
+
+```chart
+{"type":"line","title":"More human video, better robot: Dyna-2 score by hours of training video","unit":"%","labels":["1,000 h","10,000 h","100,000 h","1,000,000 h"],"series":[{"name":"On-robot score","data":[20,28,45,53]}],"source":"Dyna Robotics, grade B [84]","note":"Each step is ten times more video. Normalised score on 14 tasks, about 10 trials each. Not independently repeated."}
+```
+
+Egocentric video, filmed from a person's own viewpoint, became a main training source in 2026. Gains continue, but each step up needs about ten times more footage.
+
+```cards
+Video does not replace robot data | Global | One study found 10,000 hours of egocentric video matched about 1,000 hours of robot data (B) [86].
+Finger skill lags | Global | Egocentric video helps arm movement more than fine finger movement (B) [87].
+Basic footage is already free | Global | One open dataset holds 100,405 hours of low-resolution factory video (B) [88].
+China builds training grounds | Global | More than 70 embodied-AI training sites were open by June 2026, per state media (A) [89].
+India is a collection hub | India | Instawork says over 6,000 workers in India collect physical-AI data (B) [90].
+Consent is a weak point | India | Workers at a Gurugram factory told reporters no consent was taken; the collector disputes this [91].
+```
+
+> **Judgement:** Raw hours are becoming a commodity. For data-collection companies, value is moving to varied real workplaces, depth and hand-pose capture, detailed labels, and consent that can be proven.
+
+### Compute and money
+
+NVIDIA publishes no robotics revenue line. Its Edge Computing segment made $8.2 billion in the quarter to October 2026, but that also covers PCs, consoles and cars (A) [92].
+
+```chart
+{"type":"bar","title":"Estimate: robotics start-up funding, January to September 2026","unit":"$bn","labels":["China","United States","Germany"],"series":[{"name":"Venture funding","data":[13.2,12.1,1.7]}],"source":"Crunchbase estimate, grade C [93]","note":"Robotics only, excluding defence. Broader definitions that add robotaxis and drones give far larger totals."}
+```
+
+India is far smaller: robotics start-ups raised an estimated $42.1 million in the first half of 2026 (C) [94]. The two sources use different definitions.
+
+### What the sceptics say
+
+```cards
+Rodney Brooks, iRobot co-founder | Global | Predicts robot dexterity will stay "pathetic compared to human hands beyond 2036". He argues touch matters and video does not record it [95]. His company sells warehouse robots.
+ABI Research | Global | Says foundation models offer only marginal gains over coded robots in most factory cells. It sees better near-term prospects in warehouses [96].
+IFR | Global | Says most humanoid uses remain specialised, often need a remote human operator and lack a strong business case in industry [4].
+```
+
+## What to watch
+
+```timeline
+20 Jan 2027 | EU Machinery Regulation applies | New rules cover robots sold in Europe, including protection against software tampering [97].
+End-Feb 2027 | Aurora's truck target | The company aims for 200 driverless trucks. This is a target [37].
+Late Apr 2027 | US robot tariff update | An update on negotiations is due within 180 days of the October 2026 proclamation [51].
+Mid-May 2027 | India's data duties begin | Core DPDP obligations start, including notice and security rules [63].
+Around Sep 2027 | IFR's next edition | Expected first official count of 2026 installations, including whether India contracted.
+End-2027 | Humanoid delivery test | Agility expects general availability of its Digit 5. Its 1,000-robot order depends on milestones [98].
+1 Jan 2028 | US mobile-robot exemption deadline | Last date for conditional-approval applications under the foreign robot block [50].
+2028 | Two forecasts fall due | IFR expects over 6 million industrial robots in operation [1]. Hyundai plans Atlas humanoids at its Georgia plant [99].
+```
+
+## What nobody can verify
+
+| Question | What is missing |
+|---|---|
+| How many robots exist in total? | No common definition; categories overlap |
+| How many are articulated, SCARA, cartesian or delta? | Held in IFR's paid report |
+| What was each country's stock at end-2025? | Held in IFR's paid report |
+| How many service robots are in use? | IFR publishes sales only |
+| How many humanoids do productive work? | Makers withhold site counts; analysts track shipments |
+| How many wheeled manipulators and YAM-class arms exist? | No global count; makers mostly disclose nothing |
+| How many of Amazon's robots are in the US or India? | Amazon gives one global figure |
+| How many warehouse robots does India have? | No national count found |
+
+> **Final word:** Trust installed bases and filings first, shipments second and announcements last. By that test, factory arms are the best-measured robots and humanoids are among the least proven.
+
+## Sources
+
+1. IFR, World Robotics 2026 Industrial Robots, executive summary. Grade A. https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf
+2. IFR, Americas release, 25 Sep 2025. Grade A. https://ifr.org/downloads/press_docs/2025-09-25-IFR_press_release_Americas_in_English.pdf
+3. IFR, India release, 25 Sep 2025. Grade A. https://ifr.org/downloads/press_docs/2025-09-25-IFR_press_release_India_in_English.pdf
+4. IFR, service robot sales release, 30 Sep 2026. Grade A. https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent
+5. IFR, World Robotics 2026 Industrial Robots, sources and methods. Grade A. https://ifr.org/img/worldrobotics/Sources___Methods_WR_2026_-_Industrial_Robots.pdf
+6. IFR, World Robotics 2026 press conference presentation, 24 Sep 2026. Grade A. https://ifr.org/downloads/press_docs/Market_Presentation_WR_Press_Conference_2026.pdf
+7. IFR, World Robotics 2024 press conference presentation. Grade A. https://ifr.org/img/worldrobotics/Press_Conference_2024.pdf
+8. IFR, Top 10 markets by operational stock, end-2024. Grade A. https://ifr.org/downloads/press_docs/Top10Markets_stock_2024.jpg
+9. IFR, robot density release, 12 Nov 2026. Grade A. https://ifr.org/ifr-press-releases/news/robot-density-highest-in-south-korea-singapore-and-germany
+10. National Bureau of Statistics of China, industrial output, December 2025. Grade A. https://www.stats.gov.cn/english/PressRelease/202601/t20260120_1962350.html
+11. Unitree Robotics, prospectus (listing-committee draft), May 2026. Grade A. https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-05-25/3d7fc0538abe281340a95c9c77a90525.pdf
+12. Intuitive, 10-Q for the quarter to 30 Sep 2026. Grade A. https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm
+13. US National Highway Traffic Safety Administration, Waymo recall report 26E086. Grade A. https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf
+14. Serve Robotics, 10-Q for Q3 2026. Grade A. https://www.sec.gov/Archives/edgar/data/1832483/000183248326000051/serv-20260930.htm
+15. Civil Aviation Administration of China figure, via Science and Technology Daily. Grade A. https://www.stdaily.com/web/gdxw/2026-04/20/content_505159.html
+16. Ukraine Ministry of Defence figure, via ArmyInform, 9 Dec 2026. Grade A. https://armyinform.com.ua/en/2026/12/09/ukraines-defence-forces-have-carried-out-over-200000-missions-with-ground-robots-in-11-months/
+17. ABI Research, industrial robot shipments and types, 2025. Grade C. https://www.abiresearch.com/press//chinese-industrial-robot-makers-challenge-giants-as-market-rockets-to-649000-units-by-2030
+18. Leju prospectus figures, read through Jiemian. Grade A. https://www.jiemian.com/article/14460835.html
+19. UBTech interim results 2026, read through 21jingji. Grade B. https://m.21jingji.com/article/20260829/herald/a87057301ba59d329fba67ba4b3d7f0d.html
+20. Counterpoint Research, humanoid shipments Q3 2026. Grade C. https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service
+21. IDC, humanoid shipments H1 2026. Grade C. https://www.idc.com/?p=121156
+22. Agility Robotics, investor day deck, 6 Oct 2026 (SEC exhibit). Grade B. https://www.sec.gov/Archives/edgar/data/2074973/000121390026107259/ea030784201ex99-1.htm
+23. Modern Materials Handling, DHL and Boston Dynamics agreement. Grade B. https://www.mmh.com/article/dhl_group_signs_mou_with_boston_dynamics_for_additional_1000_robot_deployment
+24. I2RT Robotics, YAM six-axis arm product page. Grade B. https://i2rt.com/products/yam-6-dof-arm
+25. Ai2, MolmoAct2 preprint. Grade B. https://arxiv.org/html/2605.02881v1
+26. Boston Dynamics, Spot product page. Grade B. https://bostondynamics.com/products/spot/
+27. Amazon, one million robots and DeepFleet, 30 Jun 2025. Grade B. https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model
+28. AutoStore, Q3 2026 results presentation. Grade B. https://www.autostoresystem.com/hubfs/02%20Website/Investor%20relations/2026%20Documents/Q3%202026/Q3%202026%20Presentation.pdf
+29. Geek+, interim results 2026 (Hong Kong exchange filing). Grade A. https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf
+30. Locus Robotics, homepage, read Dec 2026. Grade B. https://locusrobotics.com
+31. Pudu Robotics, release, 13 Aug 2026. Grade B. https://kyodonewsprwire.jp/release/202608134135
+32. Brain Corp, H1 2026 release. Grade B. https://www.roboticstomorrow.com/news/2026/08/06/brain-corp-reports-68-growth-in-global-deployments-as-enterprise-robots-log-more-than-53-million-autonomous-hours-in-h1-2026/26920
+33. Starship Technologies, release, 28 Apr 2026. Grade B. https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/
+34. Stryker, Q4 2025 earnings call transcript. Grade B. https://www.fool.com/earnings/call-transcripts/2026/01/29/stryker-syk-q4-2025-earnings-call-transcript
+35. Pony.ai, Q3 2026 results (6-K). Grade A. https://www.sec.gov/Archives/edgar/data/1969302/000110465926129308/tm2629888d1_ex99-1.htm
+36. WeRide, Q3 2026 results (6-K). Grade A. https://www.sec.gov/Archives/edgar/data/1867729/000110465926130438/tm2630019d1_ex99-1.htm
+37. Aurora, Q3 2026 shareholder letter. Grade B. https://www.sec.gov/Archives/edgar/data/1828108/000182810826000092/aurora26q3shareholderlet.htm
+38. Waymo, 2026 year in review. Grade B. https://waymo.com/blog/2026/12/2026-year-in-review/
+39. US Federal Aviation Administration, drone compendium (third-party host). Grade A. https://www.suasnews.com/wp-content/uploads/2026/12/uas-compendium.pdf
+40. Press Information Bureau, India, drone backgrounder, Feb 2026. Grade A. https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026217793801.pdf
+41. iRobot, 10-K for fiscal 2024. Grade A. https://www.sec.gov/Archives/edgar/data/1159167/000115916725000011/irbt-20241228.htm
+42. IFR, US release, 24 Sep 2026. Grade A. https://ifr.org/downloads/press_docs/EN-2026-SEP-24-IFR_Press_Release_WR-USA.pdf
+43. IFR, US preliminary results, 18 Jun 2026. Grade A. https://ifr.org/ifr-press-releases/news/us-robot-industry-returns-to-double-digit-growth
+44. Modern Materials Handling, A3 orders Q1 2026. Grade B. https://www.mmh.com/article/north-american-robot-orders-q1-2026-a3
+45. Robotics 24/7, A3 orders Q2 2026. Grade B. https://www.robotics247.com/article/a3-robot-orders-increase-in-q2-as-automation-demand-broadens-across-industries
+46. Robotics 24/7, A3 orders Q3 2026. Grade B. https://www.robotics247.com/article/a3-north-american-robot-orders-increase-24.8-in-q3-2026
+47. US Census Bureau, 2022 Economic Census robotics tables (experimental). Grade A. https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/2022-ec-robotics-tables.xlsx
+48. Texas Department of Motor Vehicles, automated vehicle report, 1 Dec 2026. Grade A. https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12012026.pdf
+49. US Federal Communications Commission, fact sheet on advanced robotic devices, Jul 2026. Grade A. https://docs.fcc.gov/public/attachments/DOC-423682A1.txt
+50. Steptoe, client note on the FCC robot listing (law-firm summary). Grade C. https://www.steptoe.com/a/web/pSLyD6oAzgKzggJuHwp1RL/advanced-robots-covered-list-client-update419075231.pdf
+51. US Federal Register, Proclamation 11077 on robotics imports. Grade A. https://www.federalregister.gov/documents/2026/11/02/2026-22385/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united
+52. US Internal Revenue Service, Notice 2026-11. Grade A. https://www.irs.gov/pub/irs-drop/n-26-11.pdf
+53. SS Innovations, investor presentation, Dec 2026. Grade B. https://ssinnovations.com/wp-content/uploads/2026/12/SSII-Investor-Presentation-December-2026.pdf
+54. Office of the Principal Scientific Adviser, India, Vigyan Dhara: Physical AI, Aug 2026 (company figures inside are grade B). Grade A. https://psa.gov.in/CMS/web/sites/default/files/2026-08/Vigyan%20Dhara%20-%20Physical%20AI%20%28August%202026%29.pdf
+55. Mercom India, Leapting interview, 2 Nov 2026. Grade B. https://mercomindia.com/leapting-crosses-10-gw-milestone-india-as-solar-cleaning-robot-demand-grows
+56. SS Innovations, 10-K for 2025. Grade A. https://www.sec.gov/Archives/edgar/data/1676163/000121390026025440/ea0277925-10k_ssinnova.htm
+57. Press Information Bureau, India, Namo Drone Didi. Grade A. https://pib.gov.in/PressReleasePage.aspx?PRID=2227743
+58. UN Comtrade, India imports, code 847950 (change the year in the link). Grade A. https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=847950&flowCode=M
+59. Ministry of Statistics, India, Annual Survey of Industries 2024-25. Grade A. https://www.mospi.gov.in/uploads/release_calendar/1790765931141_Factsheet_ASI_2024-25.pdf
+60. Autocar Professional, cobot prices (older vendor claim). Grade B. https://www.autocarpro.in/feature/cobots-light-heavy-28835
+61. Press Information Bureau, India, robotics strategy meeting, Feb 2026. Grade A. https://pib.gov.in/PressReleasePage.aspx?PRID=2222877
+62. Ministry of Heavy Industries, India, machinery notices. Grade A. https://heavyindustries.gov.in/machinery-and-electrical-equipment
+63. Ministry of Electronics and IT, India, DPDP Rules 2025. Grade A. https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+64. IFR, World Robotics 2025 Industrial Robots, executive summary. Grade A. https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Industrial_Robots.pdf
+65. World Bank, population aged 15 to 64. Grade A. https://data.worldbank.org/indicator/SP.POP.1564.TO
+66. Alphabet, Q1 2026 results (SEC exhibit). Grade B. https://www.sec.gov/Archives/edgar/data/1652044/000165204426000043/googexhibit991q12026.htm
+67. IFR, World Robotics 2025 Service Robots, executive summary. Grade A. https://ifr.org/img/worldrobotics/Executive_Summary_WR_2025_Service_Robots.pdf
+68. US Bureau of Labor Statistics, manufacturing job openings. Grade A. https://data.bls.gov/timeseries/JTS300000000000000JOL
+69. Press Information Bureau, India, component scheme approvals. Grade A. https://pib.gov.in/PressReleasePage.aspx?PRID=2247040
+70. Genorma, listing for ISO/CD 25785-1. Grade A. https://genorma.com/en/standards/iso-cd-25785-1
+71. Panabee, summary of SS Innovations Q3 2026 10-Q. Grade C. https://www.panabee.com/news/ss-innovations-earnings-q3-2026
+72. Global Times, China export controls on legged robots (official notice via state media). Grade A. https://www.globaltimes.cn/page/202611/1375352.shtml
+73. Reuters via Khaleej Times, China's humanoid demand. Grade C. https://www.khaleejtimes.com/business/chinas-humanoid-robots-arent-smart-enough-to-take-your-job-yet
+74. IEEE Spectrum, Unitree security flaw. Grade C. https://spectrum.ieee.org/unitree-robot-exploit
+75. US Geological Survey, rare earths summary 2026. Grade A. https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf
+76. Press Information Bureau, India, magnet imports. Grade A. https://pib.gov.in/PressReleasePage.aspx?PRID=2209065
+77. Sereact, company page. Grade B. https://sereact.ai/
+78. Skild AI, revenue post. Grade B. https://www.skild.ai/blogs/how-to-make-100m
+79. Figure, production at BMW. Grade B. https://figure.ai/news/production-at-bmw
+80. Figure, Helix 2.5 home tests. Grade B. https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
+81. The Batch, Gemini Robotics 2 results. Grade B. https://www.deeplearning.ai/the-batch/googles-robotics-model-has-legs
+82. Generalist AI, GEN-1. Grade B. https://generalistai.com/blog/gen-1
+83. Generalist AI, GEN-1.5. Grade B. https://generalistai.com/blog/gen-1.5
+84. Dyna Robotics, Dyna-2. Grade B. https://www.dyna.co/dyna-2
+85. StarVLA-alpha preprint with RoboChallenge results. Grade B. https://arxiv.org/pdf/2604.11757
+86. Preprint on egocentric video and robot data equivalence. Grade B. https://arxiv.org/abs/2612.36783
+87. EgoStudy preprint. Grade B. https://arxiv.org/abs/2611.30490
+88. Build AI, Egocentric-100K dataset. Grade B. https://huggingface.co/datasets/builddotai/Egocentric-100K
+89. Xinhua via People's Daily, embodied-AI training grounds. Grade A. https://en.people.cn/n3/2026/0922/c90000-20502530.html
+90. CIOL, Instawork data collection in India. Grade B. https://www.ciol.com/iot/instawork-human-data-layer-physical-ai-india-60000-workers-12511420
+91. Scroll, filming of factory workers, 20 May 2026. Grade C. https://scroll.in/article/1092960
+92. NVIDIA, 10-Q for the quarter to 25 Oct 2026. Grade A. https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+93. Crunchbase News, robotics funding Q3 2026. Grade C. https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/
+94. Lapaas Voice citing Tracxn and Mint, Indian robotics funding H1 2026. Grade C. https://voice.lapaas.com/indian-robotics-startups-raise-42-1-million-in-h1-2026/
+95. Rodney Brooks, predictions scorecard, 1 Jan 2026 (opinion). Grade C. https://rodneybrooks.com/predictions-scorecard-2026-january-01/
+96. ABI Research, robotics foundation models (opinion). Grade C. https://www.abiresearch.com/market-research/insight/7787527-robotics-foundation-models-early-ecosystem
+97. European Commission, machinery rules. Grade A. https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_en
+98. Agility Robotics, S-1/A registration statement. Grade B. https://www.sec.gov/Archives/edgar/data/2074973/000121390026120832/ea0312345-s1a1_agility.htm
+99. Hyundai, Atlas deployment plan. Grade B. https://www.hyundai.com/worldwide/en/newsroom/detail/0000001100
+</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js" integrity="sha384-XcdcwHqIPULERb2yDEM4R0XaQKU3YnDsrTmjACBZyfdVVqjh6xQ4/DCMd7XLcA6Y" crossorigin="anonymous" id="chartjs"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- palette (validated: adjacent CVD dE >= 12, normal-vision dE >= 20 on white) ---------- */
+var PALETTE = ['#2a5fc4','#e8641a','#0f8f78','#b88600','#7a4fd6','#d9558f'];
+var GREYS = ['#8d9692','#b3b9b5','#6f7874','#c9cdca'];
+var INK = '#121614', INK2 = '#2c3431', MUTED = '#646d69', HAIR = '#ebe8df', AXIS = '#cfcbbf';
+var REGIONS = {
+  'global':['#26302c','#e5e9e7'], 'us':['#1f4fb8','#e1e9fb'], 'europe':['#5a3cc0','#ebe6fa'],
+  'india':['#b04a0c','#fde7d6'], 'asia':['#b3243a','#fbe1e5'], 'middle east':['#7a5800','#f5eac6'],
+  'oceania':['#0e6f69','#d5efeb'], 'latam':['#0b6a43','#d9efe2'], 'africa':['#9b2a6a','#f7dfed']
+};
+var REGION_ALIAS = {
+  'worldwide':'global','world':'global','international':'global',
+  'usa':'us','u.s.':'us','united states':'us','north america':'us','america':'us','canada':'us',
+  'eu':'europe','uk':'europe','united kingdom':'europe','western europe':'europe','emea':'europe',
+  'apac':'asia','asia-pacific':'asia','asia pacific':'asia','china':'asia','japan':'asia','korea':'asia','south korea':'asia','southeast asia':'asia','sea':'asia','east asia':'asia','singapore':'asia',
+  'mena':'middle east','gulf':'middle east','gcc':'middle east','saudi arabia':'middle east','saudi':'middle east','uae':'middle east','qatar':'middle east',
+  'australia':'oceania','new zealand':'oceania','anz':'oceania','australia and nz':'oceania',
+  'latin america':'latam','south america':'latam','brazil':'latam','mexico':'latam','argentina':'latam',
+  'nigeria':'africa','kenya':'africa','south africa':'africa'
+};
+var COMPONENTS = ['stats','chart','timeline','cards'];
+var SOURCES_RE = /^(sources|references|bibliography|citations|notes and sources|sources and notes)\b/i;
+var CITE_RE = /\[(\d{1,3}(?:\s*[,\u2013\u2014-]\s*\d{1,3})*)\](?![(:])/g;
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function inline(s){ s = (s || '').trim(); if (!s) return ''; try { return marked.parseInline(s); } catch(e){ return esc(s); } }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function slugify(s){ return (s || '').toLowerCase().replace(/&[a-z#0-9]+;/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'section'; }
+var usedIds = {};
+function uid(base){ var id = base, n = 2; while (usedIds[id] || document.getElementById(id)) id = base + '-' + (n++); usedIds[id] = 1; return id; }
+function splitRow(line){ return line.split('|').map(function(p){ return p.trim(); }); }
+function rows(text){ return (text || '').split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^\/\//.test(l); }); }
+function decode(s){ return s.replace(/<\\\/(script)/gi, '<' + '/$1').replace(/<\\!--/g, '<' + '!--'); }
+function regionOf(tag){ var k = tag.toLowerCase().trim(); k = REGION_ALIAS[k] || k; return REGIONS[k] ? k : null; }
+function fontsReady(cb){
+  var done = false; function go(){ if (!done){ done = true; cb(); } }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go, go);
+  setTimeout(go, 1500);
+}
+
+/* ---------- boot ---------- */
+var srcEl = document.getElementById('src');
+var content = document.getElementById('content');
+if (!window.marked){
+  content.innerHTML = '<div class="boot-error"><p><strong>Could not load the markdown renderer.</strong> Showing raw text.</p><pre></pre></div>';
+  content.querySelector('pre').textContent = decode(srcEl.textContent);
+  return;
+}
+var md = decode(srcEl.textContent).replace(/\r\n/g, '\n');
+// under the Sources heading, "[12]: ..." (would be swallowed as a link definition) and "[12] ..." lines become list items
+md = md.replace(/(^##\s+(?:sources|references|bibliography|citations)[^\n]*\n)([\s\S]*?)(?=^##\s|(?![\s\S]))/im, function(_, h, body){
+  return h + body.replace(/^\[(\d+)\](?::|\.)?[ \t]+/gm, '- [$1] ');
+});
+
+var comps = [];
+marked.use({
+  gfm: true,
+  renderer: {
+    code: function(code, lang){
+      var text = code, info = lang;
+      if (code && typeof code === 'object'){ text = code.text; info = code.lang; }
+      var l = String(info || '').trim().split(/\s+/)[0].toLowerCase();
+      if (COMPONENTS.indexOf(l) >= 0){
+        comps.push({kind: l, text: text || ''});
+        return '<div class="cmp-ph" data-i="' + (comps.length - 1) + '"></div>\n';
+      }
+      return false;
+    }
+  }
+});
+
+var tmp = el('div');
+tmp.innerHTML = marked.parse(md);
+var nodes = Array.prototype.filter.call(tmp.childNodes, function(n){ return n.nodeType === 1; });
+
+/* ---------- split: hero / intro / sections ---------- */
+var h1 = null, pre = [], groups = [], cur = null;
+nodes.forEach(function(n){
+  if (n.tagName === 'H1' && !h1 && !cur){ h1 = n; return; }
+  if (n.tagName === 'H2'){ cur = {h2: n, kids: []}; groups.push(cur); return; }
+  if (cur) cur.kids.push(n); else pre.push(n);
+});
+
+var heroTitle = document.getElementById('hero-title');
+var reportTitle = h1 ? h1.textContent.trim() : document.title;
+if (h1) heroTitle.innerHTML = h1.innerHTML;
+document.getElementById('toc-title').textContent = reportTitle;
+document.getElementById('foot-title').textContent = reportTitle;
+
+var firstP = null;
+for (var i = 0; i < pre.length; i++){ if (pre[i].tagName === 'P'){ firstP = pre[i]; break; } }
+if (firstP && firstP.textContent.trim().length <= 220 && !firstP.querySelector('img')){
+  var sub = document.getElementById('hero-sub');
+  sub.innerHTML = firstP.innerHTML; sub.hidden = false;
+  pre.splice(pre.indexOf(firstP), 1);
+}
+for (i = 0; i < pre.length; i++){
+  var ph = pre[i];
+  if (ph.classList && ph.classList.contains('cmp-ph') && comps[+ph.dataset.i].kind === 'stats'){
+    document.getElementById('hero-stats').appendChild(ph);
+    pre.splice(i, 1);
+    break;
+  }
+}
+
+var introEl = null;
+if (pre.length){
+  introEl = el('section', 'intro'); introEl.id = uid('overview');
+  var ledeDone = false;
+  pre.forEach(function(n){ if (!ledeDone && n.tagName === 'P'){ n.classList.add('lede'); ledeDone = true; } introEl.appendChild(n); });
+  content.appendChild(introEl);
+}
+
+var numbered = groups.filter(function(g){ return !SOURCES_RE.test(g.h2.textContent.trim()); }).length;
+var secNum = 0, sections = [];
+groups.forEach(function(g){
+  var text = g.h2.textContent.trim();
+  var isSrc = SOURCES_RE.test(text);
+  var m = text.match(/^(?:section\s+)?(\d{1,2})[.):\u2014\u2013-]?\s+/i);
+  if (m){
+    // strip a leading manual number ("3. Media") - the renderer numbers sections itself
+    g.h2.innerHTML = g.h2.innerHTML.replace(/^\s*(?:section\s+)?\d{1,2}[.):\u2014\u2013-]?\s+/i, '');
+    text = g.h2.textContent.trim();
+  }
+  var sec = el('section', 'sec' + (isSrc ? ' sec-sources' : ''));
+  sec.id = uid(slugify(text));
+  var kick = el('div', 'sec-kicker');
+  if (isSrc) kick.innerHTML = '<span class="k-lbl">Reference</span><span class="k-rule"></span>';
+  else { secNum++; kick.innerHTML = '<span class="k-num">' + pad(secNum) + '</span><span class="k-of">/ ' + pad(numbered) + '</span><span class="k-rule"></span>'; }
+  sec.appendChild(kick);
+  sec.appendChild(g.h2);
+  var subs = [];
+  g.kids.forEach(function(k){
+    if (k.tagName === 'H3'){ k.id = uid(sec.id + '--' + slugify(k.textContent)); subs.push(k); }
+    sec.appendChild(k);
+  });
+  content.appendChild(sec);
+  sections.push({el: sec, title: text, num: isSrc ? null : secNum, isSrc: isSrc, subs: subs});
+});
+
+/* ---------- components ---------- */
+function statValue(v){
+  var m = v.match(/^([^\d+\-.]*)([+\-\u2212]?\d[\d,.]*)(.*)$/);
+  if (!m) return esc(v);
+  return (m[1] ? '<span class="sv-a">' + esc(m[1]) + '</span>' : '') + esc(m[2]) + (m[3] ? '<span class="sv-b">' + esc(m[3]) + '</span>' : '');
+}
+function buildStats(text){
+  var wrap = el('div', 'stats wide');
+  rows(text).forEach(function(r){
+    var p = splitRow(r);
+    var t = el('div', 'stat');
+    t.innerHTML = '<div class="stat-v">' + statValue(p[0] || '') + '</div>' +
+      (p[1] ? '<div class="stat-l">' + inline(p[1]) + '</div>' : '') +
+      (p[2] ? '<div class="stat-s">' + inline(p[2]) + '</div>' : '');
+    wrap.appendChild(t);
+  });
+  return wrap;
+}
+function buildTimeline(text){
+  var ol = el('ol', 'timeline wide');
+  rows(text).forEach(function(r){
+    var p = splitRow(r);
+    var li = el('li', 'tl-item');
+    li.innerHTML = '<div class="tl-period">' + inline(p[0]) + '</div><div class="tl-rail" aria-hidden="true"></div>' +
+      '<div class="tl-body"><div class="tl-head">' + inline(p[1] || '') + '</div>' +
+      (p.length > 2 && p.slice(2).join(' | ') ? '<div class="tl-detail">' + inline(p.slice(2).join(' | ')) + '</div>' : '') + '</div>';
+    ol.appendChild(li);
+  });
+  return ol;
+}
+function chip(tag){
+  var r = regionOf(tag);
+  if (r) return '<span class="chip region" style="color:' + REGIONS[r][0] + ';background:' + REGIONS[r][1] + '">' + esc(tag) + '</span>';
+  return '<span class="chip">' + esc(tag) + '</span>';
+}
+function buildCards(text){
+  var grid = el('div', 'cards wide');
+  rows(text).forEach(function(r){
+    var p = splitRow(r), title = p[0], tags = [], desc = '';
+    if (p.length >= 3){ tags = p[1].split(',').map(function(t){ return t.trim(); }).filter(Boolean); desc = p.slice(2).join(' | '); }
+    else desc = p[1] || '';
+    var card = el('article', 'card');
+    var reg = null;
+    for (var j = 0; j < tags.length && !reg; j++) reg = regionOf(tags[j]);
+    if (reg) card.style.setProperty('--rc', REGIONS[reg][0]);
+    card.innerHTML = (tags.length ? '<div class="chips">' + tags.map(chip).join('') + '</div>' : '') +
+      '<h4 class="card-t">' + inline(title) + '</h4>' + (desc ? '<p class="card-d">' + inline(desc) + '</p>' : '');
+    grid.appendChild(card);
+  });
+  return grid;
+}
+function errorBox(kind, raw, why){
+  var b = el('div', 'cmp-error wide');
+  b.innerHTML = '<div class="err-h">' + esc(kind) + ' block could not be rendered' + (why ? ' (' + esc(why) + ')' : '') + '</div><pre></pre>';
+  b.querySelector('pre').textContent = raw;
+  return b;
+}
+
+/* ---------- charts ---------- */
+var charts = [], chartFigs = [];
+function fmtNum(v){
+  if (v == null || isNaN(v)) return '\u2013';
+  var a = Math.abs(v), d = a >= 100 ? 0 : a >= 10 ? 1 : a >= 1 ? 2 : 3;
+  return Number(v).toLocaleString('en-US', {maximumFractionDigits: d});
+}
+function unitFormatter(unit){
+  unit = String(unit || '').trim();
+  var cur = {'usd':'$','us$':'$','inr':'\u20b9','rs':'\u20b9','eur':'\u20ac','gbp':'\u00a3'};
+  var m;
+  if (!unit) return {f: fmtNum, compact: true};
+  if (unit === '%') return {f: function(v){ return fmtNum(v) + '%'; }, compact: true};
+  if ((m = unit.match(/^([$\u20ac\u00a3\u20b9\u00a5])\s*(.{0,4})$/)) || (m = unit.match(/^(usd|us\$|inr|rs|eur|gbp)\s+(.{0,4})$/i))){
+    var sym = cur[m[1].toLowerCase()] || m[1], suf = m[2];
+    return {f: function(v){ return (v < 0 ? '\u2212' : '') + sym + fmtNum(Math.abs(v)) + suf; }, compact: true};
+  }
+  if (/^(x|\u00d7)$/i.test(unit)) return {f: function(v){ return fmtNum(v) + 'x'; }, compact: true};
+  if (unit.length <= 3) return {f: function(v){ return fmtNum(v) + unit; }, compact: true};
+  return {f: function(v){ return fmtNum(v) + ' ' + unit; }, compact: false, title: unit};
+}
+function wrapLabel(s, max){
+  s = String(s);
+  if (s.length <= max) return s;
+  var words = s.split(/\s+/), out = [], line = '';
+  words.forEach(function(w){ if (line && (line + ' ' + w).length > max){ out.push(line); line = w; } else line = line ? line + ' ' + w : w; });
+  if (line) out.push(line);
+  return out;
+}
+function colorAt(i){ return i < PALETTE.length ? PALETTE[i] : GREYS[(i - PALETTE.length) % GREYS.length]; }
+function hexA(hex, a){ var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+
+function buildChart(text){
+  var spec;
+  try { spec = JSON.parse(text); } catch(e){ return errorBox('Chart', text, 'invalid JSON'); }
+  if (!spec || typeof spec !== 'object' || !Array.isArray(spec.labels) || !Array.isArray(spec.series) || !spec.series.length)
+    return errorBox('Chart', text, 'needs "labels" and "series"');
+  var type = String(spec.type || 'bar').toLowerCase();
+  if (['bar','hbar','line','stacked','doughnut','pie'].indexOf(type) < 0) return errorBox('Chart', text, 'unknown type "' + type + '"');
+  spec.type = type;
+  spec.series = spec.series.map(function(s, i){
+    return {name: (s && s.name) || ('Series ' + (i + 1)), data: (s && Array.isArray(s.data) ? s.data : []).map(function(v){
+      if (v === null || v === undefined || v === '') return null;
+      var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[^0-9.\-]/g, ''));
+      return isNaN(n) ? null : n;
+    })};
+  });
+  var fig = el('figure', 'chart-card wide' + (type === 'doughnut' || type === 'pie' ? ' round' : ''));
+  fig.innerHTML = (spec.title ? '<figcaption class="chart-title">' + inline(spec.title) + '</figcaption>' : '') +
+    '<div class="chart-box"><canvas role="img"></canvas></div>' +
+    ((spec.source || spec.note) ? '<div class="chart-foot">' + (spec.source ? '<span class="src">' + (/^sources?\b/i.test(spec.source) ? '' : 'Source: ') + inline(spec.source) + '</span>' : '') +
+      (spec.note ? '<span class="note">' + inline(spec.note) + '</span>' : '') + '</div>' : '') +
+    '<details class="chart-data"><summary>View data</summary></details>';
+  fig.querySelector('canvas').setAttribute('aria-label', (spec.title || 'Chart') + (spec.unit ? ' (' + spec.unit + ')' : ''));
+  // data table (accessibility + offline fallback)
+  var uf = unitFormatter(spec.unit);
+  var tbl = '<table><thead><tr><th></th>' + spec.series.map(function(s){ return '<th>' + esc(s.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    spec.labels.map(function(l, i){ return '<tr><td>' + esc(l) + '</td>' + spec.series.map(function(s){ return '<td>' + (s.data[i] == null ? '\u2013' : esc(uf.f(s.data[i]))) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  fig.querySelector('details').insertAdjacentHTML('beforeend', tbl);
+  fig._spec = spec;
+  chartFigs.push(fig);
+  return fig;
+}
+
+function endLabels(on, fmt){
+  return {
+    id: 'endLabels',
+    afterDatasetsDraw: function(chart){
+      if (!on) return;
+      var ctx = chart.ctx, meta = chart.getDatasetMeta(0), data = chart.data.datasets[0].data, horiz = chart.options.indexAxis === 'y';
+      ctx.save();
+      ctx.font = '600 12px Inter, system-ui, sans-serif';
+      ctx.fillStyle = INK2;
+      meta.data.forEach(function(bar, i){
+        var v = data[i]; if (v == null) return;
+        var t = fmt(v);
+        if (horiz){ ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, bar.x + 7, bar.y); }
+        else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, bar.x, bar.y - 6); }
+      });
+      ctx.restore();
+    }
+  };
+}
+
+var legendGap = {
+  id: 'legendGap',
+  beforeInit: function(chart){
+    var lg = chart.legend; if (!lg) return;
+    var fit = lg.fit;
+    lg.fit = function(){ fit.apply(this, arguments); if (this.options.position === 'top') this.height += 12; };
+  }
+};
+
+function effectiveType(spec, width){
+  var long = spec.labels.some(function(l){ return String(l).length > 12; });
+  if (width < 560 && spec.type === 'bar' && (spec.labels.length > 5 || long)) return 'hbar';
+  return spec.type;
+}
+function legendExtra(spec, width){
+  if (spec.series.length < 2) return 0;
+  var w = spec.series.reduce(function(a, s){ return a + String(s.name).length * 6.8 + 38; }, 0);
+  return (Math.ceil(w / Math.max(width - 30, 200)) - 1) * 24;
+}
+function chartHeight(spec, width, type){
+  var mobile = width < 560;
+  if (type === 'hbar'){
+    var lines = spec.labels.reduce(function(a, l){ var w = wrapLabel(l, mobile ? 16 : 26); return a + (Array.isArray(w) ? w.length : 1); }, 0);
+    var per = spec.series.length > 1 ? 16 * spec.series.length + 18 : 42;
+    var h = Math.max(spec.labels.length * per, lines * 17 + spec.labels.length * 14) + 50 + (spec.series.length > 1 ? 40 : 0);
+    return Math.min(Math.max(h, 170), 900);
+  }
+  if (type === 'doughnut' || type === 'pie') return (mobile ? 330 : 300) + (mobile ? spec.labels.length * 12 : 0);
+  return (mobile ? 270 : 330) + legendExtra(spec, width);
+}
+
+function makeChart(fig, animate){
+  if (fig._chart || fig._failed || !window.Chart) return;
+  var spec = fig._spec, box = fig.querySelector('.chart-box'), canvas = fig.querySelector('canvas');
+  var width = box.clientWidth || 600, mobile = width < 560;
+  var t = effectiveType(spec, width), multi = spec.series.length > 1;
+  box.style.height = chartHeight(spec, width, t) + 'px';
+  var uf = unitFormatter(spec.unit);
+  var isBar = t === 'bar' || t === 'hbar' || t === 'stacked', horiz = t === 'hbar', round = t === 'doughnut' || t === 'pie';
+  var stacked = t === 'stacked' || (horiz && spec.stacked === true);
+  var labels = spec.labels.map(function(l){ return horiz ? wrapLabel(l, mobile ? 16 : 26) : (spec.labels.length > 6 || mobile ? wrapLabel(l, mobile ? 10 : 14) : String(l)); });
+  var datasets;
+  if (round){
+    var s0 = spec.series[0];
+    datasets = [{label: s0.name, data: s0.data, backgroundColor: spec.labels.map(function(_, i){ return colorAt(i); }), borderColor: '#fff', borderWidth: 2, hoverOffset: 6}];
+  } else {
+    datasets = spec.series.map(function(s, i){
+      var c = multi ? colorAt(i) : PALETTE[0];
+      var d = {label: s.name, data: s.data, backgroundColor: c, borderColor: c};
+      if (t === 'line'){
+        d.borderWidth = 2.25; d.pointRadius = spec.labels.length > 24 ? 0 : 3.5; d.pointHoverRadius = 5.5;
+        d.pointBackgroundColor = c; d.pointBorderColor = '#fff'; d.pointBorderWidth = 1.5; d.tension = .25; d.spanGaps = true;
+        if (!multi){ d.fill = 'origin'; d.backgroundColor = hexA(c, .08); }
+      } else if (stacked){
+        d.borderWidth = horiz ? {right: 2} : {top: 2}; d.borderColor = '#fff'; d.borderSkipped = false; d.maxBarThickness = 64;
+        d.categoryPercentage = .72; d.barPercentage = .9;
+      } else {
+        d.borderWidth = 0; d.borderRadius = 4; d.borderSkipped = 'start'; d.maxBarThickness = horiz ? 30 : 56;
+        d.categoryPercentage = multi ? .74 : .66; d.barPercentage = multi ? .9 : 1;
+      }
+      return d;
+    });
+  }
+  var allVals = [];
+  spec.series.forEach(function(s){ s.data.forEach(function(v){ if (v != null) allVals.push(v); }); });
+  var minV = Math.min.apply(null, allVals.concat([0])), maxV = Math.max.apply(null, allVals.concat([0]));
+  var dataMin = allVals.length ? Math.min.apply(null, allVals) : 0;
+  var zero = spec.zero != null ? !!spec.zero : (isBar || dataMin <= 0 || dataMin < maxV * .45);
+  var valueAxis = {
+    beginAtZero: zero, stacked: stacked,
+    grid: {color: HAIR, drawTicks: false}, border: {display: false},
+    ticks: {padding: 8, maxTicksLimit: mobile ? 5 : 7, callback: function(v){ return uf.compact ? uf.f(v) : fmtNum(v); }},
+    title: uf.compact ? {display: false} : {display: true, text: uf.title, color: MUTED, font: {size: 11.5, weight: '500'}}
+  };
+  var catAxis = {
+    stacked: stacked, grid: {display: false}, border: {color: AXIS},
+    ticks: {padding: 6, autoSkip: !horiz && spec.labels.length > 8, maxRotation: 0, autoSkipPadding: 10, color: horiz ? INK2 : MUTED}
+  };
+  var single = !multi && !round;
+  var showEnd = single && isBar && !stacked && spec.labels.length <= (horiz ? 20 : (mobile ? 6 : 12));
+  var opts = {
+    responsive: true, maintainAspectRatio: false, devicePixelRatio: Math.max(window.devicePixelRatio || 1, 2),
+    animation: animate === false ? false : {duration: 650, easing: 'easeOutQuart'},
+    layout: {padding: {top: showEnd && !horiz ? 20 : 4, right: showEnd && horiz ? 58 : (round ? 0 : 8)}},
+    interaction: round ? {mode: 'nearest', intersect: true} : (single ? {mode: 'nearest', axis: horiz ? 'y' : 'x', intersect: false} : {mode: 'index', axis: horiz ? 'y' : 'x', intersect: false}),
+    plugins: {
+      legend: {
+        display: multi || round,
+        position: round ? (mobile ? 'bottom' : 'right') : 'top', align: round ? 'center' : 'start',
+        labels: {usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, boxHeight: 10, padding: mobile ? 10 : (round ? 12 : 16), color: INK2, font: {size: mobile ? 12 : 12.5, weight: '500'}}
+      },
+      tooltip: {
+        backgroundColor: INK, titleColor: '#fff', bodyColor: '#e9ece9', footerColor: '#fff',
+        titleFont: {weight: '600', size: 12.5}, bodyFont: {size: 12.5}, footerFont: {weight: '600', size: 12},
+        padding: 10, cornerRadius: 6, boxPadding: 4, usePointStyle: true,
+        callbacks: {
+          title: function(items){ return items.length ? String(spec.labels[items[0].dataIndex]) : ''; },
+          label: function(c){
+            var v = c.raw;
+            if (round){
+              var tot = c.dataset.data.reduce(function(a, b){ return a + (b || 0); }, 0);
+              var pct = tot ? ' (' + fmtNum(v / tot * 100) + '%)' : '';
+              return ' ' + spec.labels[c.dataIndex] + ': ' + uf.f(v) + (spec.unit === '%' ? '' : pct);
+            }
+            return ' ' + (multi ? c.dataset.label + ': ' : '') + (v == null ? 'n/a' : uf.f(v));
+          },
+          footer: function(items){
+            if (!stacked || items.length < 2) return '';
+            return 'Total: ' + uf.f(items.reduce(function(a, it){ return a + (it.raw || 0); }, 0));
+          }
+        }
+      }
+    }
+  };
+  if (round){
+    opts.cutout = t === 'pie' ? 0 : '62%';
+    opts.plugins.legend.labels.generateLabels = function(chart){
+      var base = Chart.overrides.doughnut.plugins.legend.labels.generateLabels(chart);
+      var data = chart.data.datasets[0].data;
+      return base.map(function(l, i){ l.text = String(spec.labels[i]) + '   ' + (data[i] == null ? '' : uf.f(data[i])); l.strokeStyle = l.fillStyle; return l; });
+    };
+  } else {
+    opts.indexAxis = horiz ? 'y' : 'x';
+    opts.scales = horiz ? {x: valueAxis, y: catAxis} : {x: catAxis, y: valueAxis};
+  }
+  try {
+    fig._chart = new Chart(canvas, {type: t === 'line' ? 'line' : (round ? 'doughnut' : 'bar'), data: {labels: labels, datasets: datasets}, options: opts, plugins: [endLabels(showEnd, uf.f), legendGap]});
+    charts.push(fig._chart);
+  } catch(e){
+    fig._failed = true; fig.classList.add('chart-off'); fig.querySelector('details').open = true;
+    if (window.console) console.warn('Chart failed:', spec.title, e);
+  }
+}
+
+function setupCharts(){
+  if (!chartFigs.length) return;
+  var cjs = document.getElementById('chartjs');
+  function fail(){ chartFigs.forEach(function(f){ f.classList.add('chart-off'); f.querySelector('details').open = true; }); }
+  function start(){
+    Chart.defaults.font.family = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = MUTED;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) Chart.defaults.animation = false;
+    var pending = chartFigs.slice();
+    function drain(){
+      var f = pending.shift();
+      while (f && f._chart) f = pending.shift();
+      if (!f) return;
+      makeChart(f, false);
+      setTimeout(drain, 40);
+    }
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){ makeChart(e.target); io.unobserve(e.target); } });
+      }, {rootMargin: '250px 0px'});
+      chartFigs.forEach(function(f){ io.observe(f); });
+      setTimeout(drain, 1800);   // then quietly render the rest so print/PDF always has every chart
+    } else drain();
+  }
+  function ready(){ fontsReady(start); }
+  if (window.Chart) ready();
+  else { cjs.addEventListener('load', ready); cjs.addEventListener('error', fail); }
+}
+
+/* print: make sure every chart exists and fits the page */
+var printing = false;
+function beforePrint(){
+  // create any chart not rendered yet; sizing for paper is handled by the print stylesheet
+  if (printing) return; printing = true;
+  if (window.Chart) chartFigs.forEach(function(f){ makeChart(f, false); });
+}
+function afterPrint(){ printing = false; }
+window.addEventListener('beforeprint', beforePrint);
+window.addEventListener('afterprint', afterPrint);
+if (window.matchMedia){ var mq = matchMedia('print'); var on = function(e){ if (e.matches) beforePrint(); else afterPrint(); }; if (mq.addEventListener) mq.addEventListener('change', on); else if (mq.addListener) mq.addListener(on); }
+
+/* build all placeholders */
+var BUILD = {stats: buildStats, chart: buildChart, timeline: buildTimeline, cards: buildCards};
+Array.prototype.forEach.call(document.querySelectorAll('.cmp-ph'), function(ph){
+  var c = comps[+ph.dataset.i], node;
+  try { node = BUILD[c.kind](c.text); } catch(e){ node = errorBox(c.kind, c.text, e.message); }
+  ph.parentNode.replaceChild(node, ph);
+});
+// pair back-to-back charts side by side on wide screens
+Array.prototype.forEach.call(document.querySelectorAll('#content .chart-card'), function(f){
+  var nx = f.nextElementSibling;
+  if (f.parentNode.classList.contains('pair') || !nx || !nx.classList.contains('chart-card')) return;
+  if (f._spec.type === 'hbar' || nx._spec.type === 'hbar') return;
+  var p = el('div', 'pair wide'); f.parentNode.insertBefore(p, f); p.appendChild(f); p.appendChild(nx);
+});
+
+/* ---------- callouts ---------- */
+Array.prototype.forEach.call(content.querySelectorAll('blockquote'), function(bq){
+  bq.classList.add('callout');
+  var p = bq.firstElementChild;
+  if (!p || p.tagName !== 'P') return;
+  var first = p.firstChild;
+  while (first && first.nodeType === 3 && !first.nodeValue.trim()) first = first.nextSibling;
+  if (!first || first.nodeType !== 1 || first.tagName !== 'STRONG') return;
+  var label = first.textContent.trim(), after = first.nextSibling, hasColon = /:$/.test(label);
+  if (!hasColon && after && after.nodeType === 3 && /^\s*:/.test(after.nodeValue)){ hasColon = true; after.nodeValue = after.nodeValue.replace(/^\s*:/, ''); }
+  label = label.replace(/:$/, '').trim();
+  if (!hasColon || label.length > 34 || label.split(/\s+/).length > 4) return;
+  p.removeChild(first);
+  if (after && after.nodeType === 3) after.nodeValue = after.nodeValue.replace(/^\s+/, '');
+  bq.insertBefore(el('div', 'callout-label', esc(label)), bq.firstChild);
+  if (/^(the\s+)?(bottom\s+line|key\s+takeaways?|takeaways?|so\s+what)$/i.test(label)) bq.classList.add('callout-strong');
+  else if (/^(risks?|caveats?|warning|watch( out)?|caution|red flags?)$/i.test(label)) bq.classList.add('callout-warn');
+});
+
+/* ---------- tables ---------- */
+var NUM_RE = /^[~\u2248<>\u00b1+\-\u2212\u2013]?\s*[$\u20ac\u00a3\u20b9\u00a5]?\s*\d[\d,.]*\s*(%|x|\u00d7|bn|b|m|mn|k|tn|cr|pp|bps|s|ms|yrs?)?\s*$/i;
+var tables = [];
+Array.prototype.forEach.call(content.querySelectorAll('table'), function(t){
+  if (t.closest('.chart-data')) return;
+  var wrap = el('div', 'tbl-wrap wide'), hint = el('div', 'tbl-hint', 'Scroll sideways to see every column \u2192');
+  t.parentNode.insertBefore(hint, t); t.parentNode.insertBefore(wrap, t); wrap.appendChild(t);
+  var head = t.tHead && t.tHead.rows[0] ? Array.prototype.slice.call(t.tHead.rows[0].cells) : [];
+  var body = t.tBodies[0] ? Array.prototype.slice.call(t.tBodies[0].rows) : [];
+  var ncol = head.length || (body[0] ? body[0].cells.length : 0), total = 0;
+  for (var c = 0; c < ncol; c++){
+    var texts = body.map(function(r){ return r.cells[c] ? r.cells[c].textContent.trim() : ''; });
+    var filled = texts.filter(Boolean), maxL = 0, sum = 0;
+    filled.forEach(function(x){ maxL = Math.max(maxL, x.length); sum += x.length; });
+    var avg = filled.length ? sum / filled.length : 0, hl = head[c] ? head[c].textContent.trim().length : 0;
+    var numeric = filled.length && filled.filter(function(x){ return NUM_RE.test(x); }).length / filled.length >= .8;
+    var longW = 0;
+    filled.forEach(function(x){ x.split(/\s+/).forEach(function(wd){ longW = Math.max(longW, wd.length); }); });
+    var dense = ncol >= 7, cw = dense ? 6.6 : 7.3, padX = dense ? 18 : 24, w, nw = false;
+    if (c === 0) w = Math.min(Math.max(maxL * cw + padX, 110), 160);
+    else if (maxL <= 12){ nw = true; w = Math.max(maxL * cw, Math.min(hl, 12) * 7.4) + padX; }
+    else w = Math.max(Math.min(longW, 16) * cw + padX, Math.min(avg * 3 + 50, 230), 92);
+    w = Math.round(w); total += w;
+    if (head[c]){ head[c].style.width = w + 'px'; head[c].dataset.w = w; head[c].dataset.nw = nw ? 1 : 0; }
+    body.forEach(function(r){ var cell = r.cells[c]; if (!cell) return; if (nw) cell.classList.add('nw'); if (numeric) cell.classList.add('num'); });
+    if (numeric && head[c]) head[c].classList.add('num');
+  }
+  t.style.minWidth = total + 'px';
+  if (ncol >= 7) wrap.classList.add('dense');
+  if (body.length > 12) wrap.classList.add('long');
+  tables.push({wrap: wrap, table: t, hint: hint});
+});
+function checkTables(){
+  tables.forEach(function(o){
+    var narrow = o.wrap.parentNode.clientWidth < 600, tot = 0;
+    Array.prototype.forEach.call(o.table.querySelectorAll('thead th'), function(th, i){
+      var w = +th.dataset.w || 0;
+      if (narrow && i > 0 && th.dataset.nw !== '1') w = Math.round(w * 1.4);
+      th.style.width = w + 'px'; tot += w;
+    });
+    if (tot) o.table.style.minWidth = tot + 'px';
+    o.wrap.classList.remove('scrollx');
+    var over = o.table.scrollWidth > o.wrap.clientWidth + 2;
+    o.wrap.classList.toggle('scrollx', over);
+    o.hint.classList.toggle('on', over);
+  });
+}
+
+/* ---------- sources ---------- */
+var srcText = {};
+sections.filter(function(s){ return s.isSrc; }).forEach(function(s){
+  var sec = s.el;
+  var paras = Array.prototype.filter.call(sec.children, function(p){ return p.tagName === 'P' && /^\s*\[\d+\]/.test(p.textContent); });
+  if (paras.length){
+    var ol = el('ol'); paras[0].parentNode.insertBefore(ol, paras[0]);
+    paras.forEach(function(p){ p.innerHTML.split(/\n(?=\s*\[\d+\])|<br>\s*(?=\[\d+\])/).forEach(function(part){ if (part.trim()) ol.appendChild(el('li', null, part)); }); p.parentNode.removeChild(p); });
+  }
+  Array.prototype.forEach.call(sec.querySelectorAll(':scope > ol, :scope > ul'), function(list){
+    list.classList.add('sources-list', 'wide');
+    var start = list.tagName === 'OL' ? (parseInt(list.getAttribute('start'), 10) || 1) : 1;
+    Array.prototype.forEach.call(list.children, function(li, i){
+      var n = start + i, m = li.innerHTML.match(/^(\s*(?:<p>)?\s*)\[(\d+)\]\s*/);
+      if (m){ n = +m[2]; li.innerHTML = li.innerHTML.replace(/^(\s*(?:<p>)?\s*)\[(\d+)\]\s*/, '$1'); }
+      if (!document.getElementById('src-' + n)) li.id = 'src-' + n;
+      srcText[n] = li.textContent.replace(/\s+/g, ' ').trim().slice(0, 160);
+      li.insertAdjacentHTML('afterbegin', '<span class="src-n">' + n + '</span>');
+      Array.prototype.forEach.call(li.querySelectorAll('a'), function(a){
+        var tx = a.textContent.trim();
+        if (/^https?:\/\//.test(tx)){
+          try { var u = new URL(tx); var path = u.pathname.length > 34 ? u.pathname.slice(0, 32) + '\u2026' : u.pathname; a.textContent = u.host.replace(/^www\./, '') + (path === '/' ? '' : path); a.title = tx; } catch(e){}
+        }
+      });
+    });
+  });
+});
+
+/* ---------- citations ---------- */
+function linkCites(root){
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+  while ((n = walker.nextNode())){
+    CITE_RE.lastIndex = 0;
+    if (!CITE_RE.test(n.nodeValue)) continue;
+    if (n.parentElement.closest('a, code, pre, .sources-list, .cite, .cmp-error, script, style')) continue;
+    list.push(n);
+  }
+  list.forEach(function(node){
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    CITE_RE.lastIndex = 0;
+    var prevSup = null;
+    while ((m = CITE_RE.exec(s))){
+      var between = s.slice(last, m.index), sup;
+      if (prevSup && !between.trim()){ sup = prevSup; sup.appendChild(document.createTextNode(',')); }
+      else {
+        frag.appendChild(document.createTextNode(m.index === 0 ? between : between.replace(/\s+$/, '')));
+        sup = el('sup', 'cite');
+      }
+      m[1].split(/\s*,\s*/).forEach(function(part, j){
+        if (j) sup.appendChild(document.createTextNode(','));
+        var first = part.split(/\s*[\u2013\u2014-]\s*/)[0], a = el('a');
+        a.href = '#src-' + first; a.textContent = part.replace(/\s+/g, '').replace('-', '\u2013');
+        if (srcText[first]) a.title = srcText[first];
+        sup.appendChild(a);
+      });
+      if (sup !== prevSup) frag.appendChild(sup);
+      prevSup = sup;
+      last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+linkCites(content);
+linkCites(document.querySelector('.hero'));
+Array.prototype.forEach.call(document.querySelectorAll('a[href^="http"]'), function(a){ a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---------- hero meta ---------- */
+var words = 0;
+Array.prototype.forEach.call(content.querySelectorAll('.intro, .sec:not(.sec-sources)'), function(s){ words += (s.textContent.match(/\S+/g) || []).length; });
+var meta = [];
+meta.push('Research briefing');
+if (chartFigs.length) meta.push(chartFigs.length + ' charts');
+var nSrc = Object.keys(srcText).length; if (nSrc) meta.push(nSrc + ' sources');
+meta.push(Math.max(1, Math.round(words / 230)) + ' min read');
+document.getElementById('hero-meta').innerHTML = meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('');
+
+/* ---------- TOC + scroll spy + progress ---------- */
+var tocList = document.getElementById('toc-list'), tocItems = [];
+function tocItem(target, num, title, subs){
+  var li = el('li', 'toc-i');
+  li.innerHTML = '<a href="#' + target.id + '"><span class="toc-n">' + (num == null ? '\u2014' : pad(num)) + '</span><span class="toc-t">' + esc(title) + '</span></a>';
+  var subLinks = [];
+  if (subs && subs.length){
+    var ol = el('ol', 'toc-sub');
+    subs.forEach(function(h){ var sl = el('li'); var a = el('a'); a.href = '#' + h.id; a.textContent = h.textContent.trim(); sl.appendChild(a); ol.appendChild(sl); subLinks.push({el: h, a: a}); });
+    li.appendChild(ol);
+  }
+  tocList.appendChild(li);
+  tocItems.push({el: target, li: li, title: title, subs: subLinks});
+}
+if (introEl && introEl.querySelector('p')) tocItem(introEl, null, 'Overview', []);
+sections.forEach(function(s){ tocItem(s.el, s.num, s.title, s.subs); });
+if (!tocItems.length) document.getElementById('toc').style.visibility = 'hidden';
+
+var bar = document.getElementById('progress'), topSec = document.getElementById('topbar-sec');
+var activeIdx = -2, activeSub = null, ticking = false;
+var toc = document.getElementById('toc');
+function spy(){
+  ticking = false;
+  var doc = document.documentElement, max = doc.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+  var line = Math.min(innerHeight * .3, 240), idx = -1;
+  for (var i = 0; i < tocItems.length; i++){ if (tocItems[i].el.getBoundingClientRect().top - line <= 0) idx = i; else break; }
+  if (max > 0 && scrollY >= max - 4 && tocItems.length) idx = tocItems.length - 1;
+  if (idx !== activeIdx){
+    if (activeIdx >= 0) tocItems[activeIdx].li.classList.remove('active');
+    activeIdx = idx;
+    if (idx >= 0){
+      var it = tocItems[idx]; it.li.classList.add('active');
+      topSec.textContent = it.title;
+      if (getComputedStyle(toc).position === 'sticky'){
+        var r = it.li.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+        if (r.top < tr.top + 60 || r.bottom > tr.bottom - 20) toc.scrollTop += r.top - tr.top - 120;
+      }
+    } else topSec.textContent = reportTitle;
+  }
+  var sub = null;
+  if (idx >= 0){ tocItems[idx].subs.forEach(function(s){ if (s.el.getBoundingClientRect().top - line <= 0) sub = s; }); }
+  if (sub !== activeSub){ if (activeSub) activeSub.a.classList.remove('active'); activeSub = sub; if (sub) sub.a.classList.add('active'); }
+}
+function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }
+addEventListener('scroll', onScroll, {passive: true});
+var rT; addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(function(){ checkTables(); spy(); }, 120); });
+
+// mobile drawer
+var btn = document.getElementById('toc-btn');
+function setDrawer(open){ document.body.classList.toggle('toc-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+btn.addEventListener('click', function(){ setDrawer(!document.body.classList.contains('toc-open')); });
+document.getElementById('toc-backdrop').addEventListener('click', function(){ setDrawer(false); });
+toc.addEventListener('click', function(e){ if (e.target.closest('a')) setDrawer(false); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape') setDrawer(false); });
+
+/* ---------- go ---------- */
+checkTables();
+spy();
+fontsReady(function(){ checkTables(); spy(); });
+setupCharts();
+if (location.hash.length > 1){
+  var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) setTimeout(function(){ target.scrollIntoView(); }, 0);
+}
+document.documentElement.classList.add('rendered');
+})();
+</script>
+</body>
+</html>
